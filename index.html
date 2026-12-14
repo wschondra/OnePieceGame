@@ -1,0 +1,2991 @@
+index.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>One Piece: Grand Line Destiny &amp; Territory Conquest</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM & THEME TOKENS (MARITIME NIGHT / GOLD / MARINE BLUE)
+       ========================================================================= */
+    :root {
+      --bg-ocean: #040e1a;
+      --bg-ocean-deep: #020811;
+      --bg-card: rgba(11, 29, 53, 0.94);
+      --bg-card-hover: rgba(16, 41, 74, 0.96);
+      --bg-input: #061222;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-gold: rgba(251, 191, 36, 0.45);
+      --border-marine: rgba(56, 189, 248, 0.45);
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: #fde68a;
+      --marine: #0284c7;
+      --marine-bright: #38bdf8;
+      --emerald: #10b981;
+      --emerald-soft: #6ee7b7;
+      --rose: #e11d48;
+      --rose-soft: #fda4af;
+      --purple: #9333ea;
+      --purple-soft: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-ocean);
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(251, 191, 36, 0.13), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(147, 51, 234, 0.08), transparent 48%),
+        linear-gradient(180deg, #040e1a 0%, #07172c 55%, #030a14 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.03em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .touch-target {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    /* =========================================================================
+       LAYOUT GRID SYSTEM (MOBILE FIRST -> TABLET -> DESKTOP)
+       ========================================================================= */
+    .container-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 14px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .container-main {
+        padding: 0 22px;
+      }
+    }
+
+    .grid-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-workspace {
+        grid-template-columns: 395px minmax(0, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-6 { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (min-width: 920px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* =========================================================================
+       CARDS, BADGES, BUTTONS & INPUTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .card-gold {
+      border-color: var(--border-gold);
+    }
+
+    .card-marine {
+      border-color: var(--border-marine);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-bright);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .pill-marine {
+      background: rgba(2, 132, 199, 0.18);
+      color: var(--marine-bright);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .pill-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+
+    .pill-rose {
+      background: rgba(225, 29, 72, 0.18);
+      color: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .pill-purple {
+      background: rgba(147, 51, 234, 0.18);
+      color: var(--purple-soft);
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease, opacity 0.12s ease;
+      text-align: center;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #09111d;
+      border-color: rgba(254, 240, 138, 0.55);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      border-color: rgba(110, 231, 183, 0.45);
+    }
+
+    .btn-rose {
+      background: rgba(136, 19, 55, 0.9);
+      color: #fecdd3;
+      border-color: rgba(244, 63, 94, 0.55);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+      color: #ffffff;
+      border-color: rgba(216, 180, 254, 0.45);
+    }
+
+    .btn-dark {
+      background: #071527;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold-bright);
+    }
+
+    /* =========================================================================
+       HEADER & TAB STRIP
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(3, 11, 22, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #061222;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    /* =========================================================================
+       WANTED POSTER / MARINE DOSSIER & PROGRESS BARS
+       ========================================================================= */
+    .poster-card {
+      background: linear-gradient(165deg, #f6e8c5 0%, #e7d19b 52%, #cfa95c 100%);
+      color: #231507;
+      border: 2px solid #86592d;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .poster-card-marine {
+      background: linear-gradient(165deg, #e0f2fe 0%, #bae6fd 52%, #7dd3fc 100%);
+      color: #082032;
+      border: 2px solid #0369a1;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .poster-box {
+      background: rgba(255, 252, 242, 0.72);
+      border: 1px solid rgba(74, 47, 20, 0.26);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .poster-card-marine .poster-box {
+      background: rgba(240, 249, 255, 0.78);
+      border-color: rgba(3, 105, 161, 0.28);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill-marine {
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #bae6fd);
+    }
+
+    /* =========================================================================
+       SPIN WHEELS, SCROLLERS, MODALS & TOASTS
+       ========================================================================= */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 23px solid #fbbf24;
+      margin-bottom: -5px;
+      position: relative;
+      z-index: 5;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    }
+
+    .wheel-canvas {
+      width: 100%;
+      max-width: 264px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .scroll-box {
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 8, 18, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #0b1d35;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      right: 14px;
+      left: 14px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .toast-stack {
+        left: auto;
+        max-width: 370px;
+      }
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       TOP NAVIGATION HEADER
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="container-main">
+      <div class="header-top">
+        <div class="brand-box">
+          <div id="brandIcon" class="brand-icon">🏴‍☠️</div>
+          <div style="min-width:0;">
+            <div class="font-display" style="font-size:15px;font-weight:900;color:#fcd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              ONE PIECE: GRAND LINE DESTINY
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <span id="headerFactionBadge" style="font-weight:800;color:#fbbf24;">PIRATE</span>
+              <span>•</span>
+              <span id="headerRankBadge" style="font-weight:700;color:#e2e8f0;">Pirate Captain • 190 PWR</span>
+              <span>•</span>
+              <span id="headerModeBadge" style="font-weight:700;color:#34d399;">Classic Mode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="mode-switch">
+            <button type="button" id="btnModeClassic" data-action="switch-mode" data-mode="classic"
+              class="btn btn-gold touch-target" style="padding:7px 11px;">
+              Classic
+            </button>
+            <button type="button" id="btnModeOnline" data-action="switch-mode" data-mode="online"
+              class="btn btn-dark touch-target" style="padding:7px 11px;border-color:transparent;background:transparent;">
+              🌐 Online World
+            </button>
+          </div>
+
+          <button type="button" id="btnClassicReset" data-action="open-reset-modal"
+            class="btn btn-rose touch-target" style="padding:8px 11px;">
+            ↺ Reset Run
+          </button>
+
+          <button type="button" id="btnAccountMenu" data-action="open-account"
+            class="btn btn-dark touch-target" style="padding:8px 12px;border-color:rgba(251,191,36,0.5);color:#fde68a;">
+            👤 <span id="headerAccountLabel">Sign In / Create</span>
+          </button>
+
+          <button type="button" id="btnRivalCode" data-action="open-rival-code"
+            class="btn btn-dark touch-target" style="padding:8px 11px;border-color:rgba(56,189,248,0.45);color:#bae6fd;">
+            ⇄ Rival Code
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-strip" aria-label="Primary Sections">
+        <button type="button" data-tab="destiny" data-action="switch-tab" class="tab-btn btn btn-gold touch-target">
+          🎡 Destiny &amp; Next Wheel
+        </button>
+        <button type="button" data-tab="training" data-action="switch-tab" class="tab-btn btn btn-dark touch-target">
+          ⚡ Haki, Stats &amp; Fruits
+        </button>
+        <button type="button" data-tab="conquest" data-action="switch-tab" class="tab-btn btn btn-dark touch-target">
+          🗺️ 42-Island Map &amp; Duels
+        </button>
+        <button type="button" data-tab="crew" data-action="switch-tab" class="tab-btn btn btn-dark touch-target">
+          ⚓ Crew, Ship &amp; Marines
+        </button>
+        <button type="button" data-tab="world" data-action="switch-tab" class="tab-btn btn btn-dark touch-target">
+          🏆 Accounts &amp; Chronicle
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       ACCOUNT GATE BANNER (VISIBLE UNTIL USERNAME + PASSWORD AUTHENTICATED)
+       ======================================================================= -->
+  <div id="authGateBanner" class="container-main" style="padding-top:14px;">
+    <div class="card card-gold" style="background:linear-gradient(120deg,rgba(69,26,3,0.94),rgba(11,29,53,0.96),rgba(12,74,110,0.9));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="max-width:760px;">
+        <div style="font-size:10px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;color:#fbbf24;">
+          ACCOUNT GATE LOCKED • USERNAME &amp; PASSWORD REQUIRED • PERSISTENT SESSION
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;margin-top:4px;line-height:1.45;">
+          Nobody is logged in until they create a username &amp; password or log in. Once signed in, you stay logged in across reloads, browser closes, and Classic/Online World switches unless you explicitly click Log Out.
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" data-action="open-account" data-auth-tab="register" class="btn btn-gold touch-target">
+          + Create Account
+        </button>
+        <button type="button" data-action="open-account" data-auth-tab="login" class="btn btn-blue touch-target">
+          🔑 Log In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MAIN WORKSPACE
+       ======================================================================= -->
+  <main id="mainWorkspace" class="container-main" style="padding-top:18px;padding-bottom:38px;">
+    <div class="grid-workspace">
+
+      <!-- LEFT SIDEBAR: WANTED POSTER / MARINE DOSSIER & FACTION CONTROLS -->
+      <aside class="grid-1" style="gap:16px;">
+        <div id="posterCard" class="poster-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(74,47,20,0.35);padding-bottom:8px;">
+            <span id="posterHeaderLabel" class="font-display" style="font-size:12px;font-weight:900;letter-spacing:0.08em;">
+              WANTED • DEAD OR ALIVE
+            </span>
+            <span id="posterTierBadge" style="background:#231507;color:#f7d47c;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;">
+              ROOKIE CAPTAIN
+            </span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+            <div id="posterAvatarBox" style="width:62px;height:62px;border-radius:14px;background:#231507;color:#f7d47c;border:2px solid #6b441f;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;">
+              🏴‍☠️
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div id="posterCharName" class="font-display" style="font-size:19px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                Unclaimed Captain
+              </div>
+              <div style="font-size:12px;font-weight:700;opacity:0.86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                Account: <span id="posterAccountName">Not Signed In</span>
+              </div>
+              <div id="posterRankLine" style="font-size:12px;font-weight:800;opacity:0.92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                Pirate Captain • Thousand Vane
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-box" style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span id="posterBountyLabel" style="font-size:10px;font-weight:900;text-transform:uppercase;opacity:0.82;">
+                Current Bounty
+              </span>
+              <span id="posterMilestoneLabel" style="font-size:10px;font-weight:800;opacity:0.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                Next Tier: 350 PWR
+              </span>
+            </div>
+            <div id="posterBountyValue" class="font-display" style="font-size:18px;font-weight:900;margin-top:2px;">
+              15,000,000 ฿
+            </div>
+            <div class="progress-track" style="margin-top:6px;">
+              <div id="posterMilestoneBar" class="progress-fill" style="width:12%;"></div>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-top:10px;">
+            <div class="poster-box" style="padding:8px;">
+              <div style="font-size:9px;font-weight:800;opacity:0.75;">POWER</div>
+              <div id="posterPowerValue" style="font-size:13px;font-weight:900;">190</div>
+            </div>
+            <div class="poster-box" style="padding:8px;">
+              <div id="posterSecondaryLabel" style="font-size:9px;font-weight:800;opacity:0.75;">ISLANDS</div>
+              <div id="posterSecondaryValue" style="font-size:13px;font-weight:900;">0 / 42</div>
+            </div>
+            <div class="poster-box" style="padding:8px;">
+              <div style="font-size:9px;font-weight:800;opacity:0.75;">STR / SPD</div>
+              <div id="posterStrSpdValue" style="font-size:12px;font-weight:900;">10 / 10</div>
+            </div>
+            <div class="poster-box" style="padding:8px;">
+              <div style="font-size:9px;font-weight:800;opacity:0.75;">DUELS</div>
+              <div id="posterDuelValue" style="font-size:12px;font-weight:900;">0W-0L</div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;font-size:11px;display:grid;gap:4px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="font-weight:800;opacity:0.82;">Devil Fruit:</span>
+              <span id="posterFruitValue" style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">None</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="font-weight:800;opacity:0.82;">Haki:</span>
+              <span id="posterHakiValue" style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Obs 0 • Arm 0 • Conq 0</span>
+            </div>
+            <div id="posterPowerBreakdown" style="font-size:10px;font-weight:700;opacity:0.85;border-top:1px dashed rgba(74,47,20,0.3);padding-top:5px;margin-top:2px;">
+              Breakdown: Base 70 + Stats 180 + Ship 40
+            </div>
+          </div>
+        </div>
+
+        <!-- FACTION CHOICE & 1-SPIN LOCK STATUS -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;color:#fbbf24;">
+              Faction Choice
+            </span>
+            <span id="saveIndicatorBadge" style="font-size:11px;font-weight:800;color:#34d399;">● Auto-Saved</span>
+          </div>
+
+          <div class="grid-2" style="gap:8px;">
+            <button type="button" id="btnChoosePirate" data-action="choose-faction" data-faction="PIRATE" class="btn btn-gold touch-target">
+              🏴‍☠️ Pirate Path
+            </button>
+            <button type="button" id="btnChooseMarine" data-action="choose-faction" data-faction="MARINE" class="btn btn-dark touch-target">
+              ⚓ Marine Path
+            </button>
+          </div>
+
+          <div id="factionExplanationBox" style="margin-top:10px;background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:12px;padding:10px;font-size:12px;color:#cbd5e1;line-height:1.45;">
+            Pirates start as a Pirate Captain with low odds of starting strong, growing over time through training, fruits, crew, duels, and island conquest.
+          </div>
+
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <span style="color:#94a3b8;">One-Spin Locks Used:</span>
+            <span id="lockedRollsSummary" style="font-weight:900;color:#fbbf24;">0 / 8 Creation Rolls</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: ACTIVE TAB PANELS -->
+      <section class="grid-1" style="gap:18px;">
+
+        <!-- TAB 1: 1-SPIN DESTINY CREATOR + 'DO WHAT NEXT' WHEEL -->
+        <div id="tab-destiny" class="tab-panel grid-1" style="gap:18px;">
+          <div class="card card-gold">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                  1-Spin-And-Done Destiny Creator
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Every creation roll locks after ONE spin (1x Done)—no endless re-rolling on the same character.
+                </div>
+              </div>
+              <span id="currentStepLockBadge" class="pill pill-emerald">
+                AVAILABLE • 1 SPIN
+              </span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div>
+                <label for="charNameInput" style="display:block;font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:4px;">
+                  Character Name
+                </label>
+                <input id="charNameInput" type="text" placeholder="Enter character name..." class="input-field touch-target" />
+              </div>
+              <div>
+                <label for="shipNameInput" style="display:block;font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:4px;">
+                  Ship Name
+                </label>
+                <input id="shipNameInput" type="text" placeholder="Thousand Vane..." class="input-field touch-target" />
+              </div>
+            </div>
+
+            <div id="destinyStepPills" class="grid-4" style="margin-bottom:14px;"></div>
+
+            <div class="grid-2" style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;align-items:center;">
+              <div class="wheel-wrap">
+                <div class="wheel-pointer"></div>
+                <canvas id="destinyWheelCanvas" width="280" height="280" class="wheel-canvas"></canvas>
+              </div>
+
+              <div class="grid-1" style="gap:10px;">
+                <div id="destinyStepTitle" style="font-size:12px;font-weight:900;text-transform:uppercase;color:#fbbf24;">
+                  Step 1: Starting Strength Tier
+                </div>
+                <div id="destinyStepDesc" style="font-size:12px;color:#cbd5e1;line-height:1.45;">
+                  Low odds to start strong! Most captains start scrappy and grow over time through training, fruits, and combat.
+                </div>
+                <div id="destinyStepResultBox" style="background:#0b1d35;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:10px;font-size:12px;color:#f8fafc;min-height:66px;">
+                  No roll recorded yet for this step.
+                </div>
+                <button type="button" id="btnSpinDestinyStep" data-action="spin-destiny-step" class="btn btn-gold touch-target">
+                  🎡 Spin This Roll (1-Spin Lock)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 'DO WHAT NEXT' WHEEL -->
+          <div class="card card-marine">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#7dd3fc;">
+                  "Do What Next" Wheel
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Spin for Train Haki, Get Devil Fruit, Train Strength, Train Speed, or faction actions—then jump straight there.
+                </div>
+              </div>
+              <span class="pill pill-marine">
+                INSTANT BOOST + JUMP
+              </span>
+            </div>
+
+            <div class="grid-2" style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;align-items:center;">
+              <div class="wheel-wrap">
+                <div class="wheel-pointer"></div>
+                <canvas id="nextWheelCanvas" width="280" height="280" class="wheel-canvas"></canvas>
+              </div>
+
+              <div class="grid-1" style="gap:10px;">
+                <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#7dd3fc;">
+                  Wheel Slices
+                </div>
+                <div id="nextSlicesSummary" style="font-size:11px;font-weight:700;color:#e2e8f0;background:#0b1d35;border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:8px 10px;">
+                  Train Haki • Get Devil Fruit • Train Strength • Train Speed • Conquer / Raid Island • Rival Duel
+                </div>
+                <div id="nextWheelOutcomeBox" style="background:#0b1d35;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:10px;font-size:12px;color:#f8fafc;min-height:68px;">
+                  Spin "Do What Next" to earn a boost and unlock a quick jump button to that section.
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <button type="button" id="btnSpinNextWheel" data-action="spin-next-wheel" class="btn btn-gold touch-target">
+                    🎯 Spin "Do What Next"
+                  </button>
+                  <button type="button" id="btnJumpNextAction" data-action="jump-next-action" disabled class="btn btn-blue touch-target">
+                    Open Action →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: HAKI TRAINING, STRENGTH/SPEED STATS & LATER DEVIL FRUIT HUNTING -->
+        <div id="tab-training" class="tab-panel hidden grid-1" style="gap:18px;">
+          <div class="card card-gold">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                Strength &amp; Speed Conditioning
+              </h2>
+              <span style="font-size:11px;font-weight:800;color:#94a3b8;">Boosts Power &amp; Bounty</span>
+            </div>
+
+            <div class="grid-2">
+              <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;font-weight:900;color:#fda4af;">💪 Strength</span>
+                  <span id="statStrengthVal" style="font-size:15px;font-weight:900;color:#ffffff;">10</span>
+                </div>
+                <div style="font-size:12px;color:#94a3b8;margin:6px 0 10px 0;">
+                  Increases physical strike power and overall combat strength.
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" data-action="train-strength" data-times="1" class="btn btn-gold touch-target" style="flex:1;">
+                    + Train STR (1x)
+                  </button>
+                  <button type="button" data-action="train-strength" data-times="5" class="btn btn-dark touch-target">
+                    5x Session
+                  </button>
+                </div>
+              </div>
+
+              <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;font-weight:900;color:#67e8f9;">⚡ Speed</span>
+                  <span id="statSpeedVal" style="font-size:15px;font-weight:900;color:#ffffff;">10</span>
+                </div>
+                <div style="font-size:12px;color:#94a3b8;margin:6px 0 10px 0;">
+                  Boosts movement speed, blitz tempo, and combat rating.
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" data-action="train-speed" data-times="1" class="btn btn-blue touch-target" style="flex:1;">
+                    + Train SPD (1x)
+                  </button>
+                  <button type="button" data-action="train-speed" data-times="5" class="btn btn-dark touch-target">
+                    5x Session
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                Haki Training &amp; Advanced Mastery
+              </h2>
+              <span id="hakiMasterySummary" style="font-size:11px;font-weight:800;color:#d8b4fe;">
+                No Advanced Haki Unlocked Yet
+              </span>
+            </div>
+
+            <div class="grid-3">
+              <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:13px;font-weight:900;color:#7dd3fc;">👁️ Observation Haki</span>
+                  <span id="hakiObsLvl" style="font-size:13px;font-weight:900;">Lv. 0</span>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin:6px 0 10px 0;">Future Sight unlocks at Lv. 12+</div>
+                <button type="button" data-action="train-haki" data-pillar="observation" class="btn btn-blue touch-target" style="width:100%;">
+                  Train Observation
+                </button>
+              </div>
+
+              <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:13px;font-weight:900;color:#fcd34d;">🛡️ Armament Haki</span>
+                  <span id="hakiArmLvl" style="font-size:13px;font-weight:900;">Lv. 0</span>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin:6px 0 10px 0;">Ryou / Emission unlocks at Lv. 12+</div>
+                <button type="button" data-action="train-haki" data-pillar="armament" class="btn btn-gold touch-target" style="width:100%;">
+                  Train Armament
+                </button>
+              </div>
+
+              <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:13px;font-weight:900;color:#d8b4fe;">⚡ Conqueror's Haki</span>
+                  <span id="hakiConqLvl" style="font-size:13px;font-weight:900;">Lv. 0</span>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin:6px 0 10px 0;">Conqueror's Coating unlocks at Lv. 14+</div>
+                <button type="button" data-action="train-haki" data-pillar="conquerors" class="btn btn-purple touch-target" style="width:100%;">
+                  Train Conqueror's
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-gold">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                  Later Devil Fruit Discovery, Stash &amp; Awakening
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Hunt for Devil Fruits later on your voyage, swap from your stash, and awaken your equipped fruit.
+                </div>
+              </div>
+              <button type="button" id="btnAwakenFruit" data-action="awaken-fruit" class="btn btn-purple touch-target">
+                ✨ Awaken Fruit
+              </button>
+            </div>
+
+            <div style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+              <div style="font-size:12px;">
+                <div>Equipped Fruit: <strong id="equippedFruitBadge" style="color:#fbbf24;">None</strong></div>
+                <div id="fruitAwakeningStatus" style="color:#94a3b8;font-size:11px;margin-top:2px;">
+                  Requires 900+ Power or 18+ Total Haki to Awaken.
+                </div>
+              </div>
+              <button type="button" id="btnHuntFruit" data-action="hunt-devil-fruit" class="btn btn-gold touch-target">
+                🍎 Hunt / Discover Devil Fruit
+              </button>
+            </div>
+
+            <div id="fruitStashList" class="grid-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 42-ISLAND MAP, COMBAT DIFFICULTY & DIRECT 1V1 RIVAL DUELS -->
+        <div id="tab-conquest" class="tab-panel hidden grid-1" style="gap:18px;">
+          <div class="card card-gold">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                  Combat Simulation &amp; Direct 1v1 Duels
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Pirates compete for and conquer islands across all 42 islands. Marines suppress threats &amp; duel without claiming personal islands.
+                </div>
+              </div>
+
+              <div class="mode-switch">
+                <button type="button" id="btnClashTerritory" data-action="set-clash-mode" data-clash="territory"
+                  class="btn btn-gold touch-target" style="padding:7px 11px;">
+                  Island Clash
+                </button>
+                <button type="button" id="btnClashRival" data-action="set-clash-mode" data-clash="rival"
+                  class="btn btn-dark touch-target" style="padding:7px 11px;border-color:transparent;background:transparent;">
+                  1v1 Rival Duel
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">
+                Combat Difficulty Scale (No Diff → Extreme Diff)
+              </div>
+              <div id="difficultySelector" class="grid-6"></div>
+            </div>
+
+            <div id="clashTargetPanel" style="background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:12px;margin-bottom:10px;"></div>
+
+            <div id="battleResultBanner" style="background:#07162b;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:11px;font-size:12px;color:#e2e8f0;line-height:1.45;">
+              Select an island on the 42-island map or choose a rival to battle.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h3 class="font-display" style="margin:0;font-size:16px;font-weight:900;color:#fcd34d;">
+                  42 Canon Islands Across All 6 Seas
+                </h3>
+                <div id="mapSubtitleNote" style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Tap any island to inspect its holder and battle for control.
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" data-sea="ALL" data-action="filter-sea" class="sea-filter-btn btn btn-gold touch-target" style="padding:7px 10px;">
+                  All (42)
+                </button>
+                <button type="button" data-sea="East Blue" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  East Blue
+                </button>
+                <button type="button" data-sea="West Blue" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  West Blue
+                </button>
+                <button type="button" data-sea="North Blue" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  North Blue
+                </button>
+                <button type="button" data-sea="South Blue" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  South Blue
+                </button>
+                <button type="button" data-sea="Paradise" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  Paradise
+                </button>
+                <button type="button" data-sea="New World" data-action="filter-sea" class="sea-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  New World
+                </button>
+              </div>
+            </div>
+
+            <div id="islandMapGrid" class="grid-3 scroll-box"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CREW RECRUITING, SHIP UPGRADES & MARINE OPERATIONS -->
+        <div id="tab-crew" class="tab-panel hidden grid-1" style="gap:18px;">
+          <div class="card card-gold">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                  Ship Upgrades &amp; Named One Piece Crew
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Upgrade your ship up to the Adam Wood Flagship and recruit named crewmates (up to 6).
+                </div>
+              </div>
+              <button type="button" data-action="upgrade-ship" class="btn btn-gold touch-target">
+                ⚓ Upgrade Ship
+              </button>
+            </div>
+
+            <div id="shipStatusBox" style="background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:11px;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              <button type="button" data-role="ALL" data-action="filter-crew-role" class="crew-role-btn btn btn-gold touch-target" style="padding:7px 10px;">
+                All Roles
+              </button>
+              <button type="button" data-role="Swordsman" data-action="filter-crew-role" class="crew-role-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                Swordsman
+              </button>
+              <button type="button" data-role="Navigator" data-action="filter-crew-role" class="crew-role-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                Navigator
+              </button>
+              <button type="button" data-role="Sniper" data-action="filter-crew-role" class="crew-role-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                Sniper
+              </button>
+              <button type="button" data-role="Commander" data-action="filter-crew-role" class="crew-role-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                Commander
+              </button>
+            </div>
+
+            <div id="crewRosterGrid" class="grid-2"></div>
+          </div>
+
+          <div id="marineOperationsPanel" class="card card-marine">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#7dd3fc;">
+                  Marine-Only Spins, Promotions &amp; Operations
+                </h2>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                  Start low and promote up to Fleet Admiral via Marine-only spins and operations (Marines do not conquer personal islands).
+                </div>
+              </div>
+              <span id="marineRankProgressBadge" class="pill pill-marine">
+                Chore Boy • 0 Merit
+              </span>
+            </div>
+
+            <div class="grid-2" style="background:#061222;border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:14px;align-items:center;margin-bottom:12px;">
+              <div class="wheel-wrap">
+                <div class="wheel-pointer"></div>
+                <canvas id="marineWheelCanvas" width="240" height="240" class="wheel-canvas" style="max-width:220px;"></canvas>
+              </div>
+              <div class="grid-1" style="gap:10px;">
+                <div style="display:flex;gap:8px;">
+                  <button type="button" data-mwheel="duty" data-action="set-marine-wheel" class="marine-wheel-tab btn btn-blue touch-target" style="flex:1;">
+                    Marine Duty Spin
+                  </button>
+                  <button type="button" data-mwheel="promotion" data-action="set-marine-wheel" class="marine-wheel-tab btn btn-dark touch-target" style="flex:1;">
+                    Promotion Spin
+                  </button>
+                </div>
+                <div id="marineSpinOutcomeBox" style="background:#0b1d35;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:10px;font-size:12px;color:#f8fafc;min-height:62px;">
+                  Spin the Marine-only wheel to earn Merit, stats, Haki, and rank advancement.
+                </div>
+                <button type="button" id="btnSpinMarineWheel" data-action="spin-marine-wheel" class="btn btn-blue touch-target">
+                  ⚓ Spin Marine Wheel
+                </button>
+              </div>
+            </div>
+
+            <div id="marineOperationsList" class="grid-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: ACCOUNT RANKINGS & CHRONICLE -->
+        <div id="tab-world" class="tab-panel hidden grid-1" style="gap:18px;">
+          <div class="card card-gold">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <h2 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fcd34d;">
+                Account Rankings &amp; World Standings
+              </h2>
+              <div style="display:flex;gap:6px;">
+                <button type="button" data-lfilter="ALL" data-action="filter-leaderboard" class="lb-filter-btn btn btn-gold touch-target" style="padding:7px 10px;">
+                  All
+                </button>
+                <button type="button" data-lfilter="PIRATE" data-action="filter-leaderboard" class="lb-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  Pirates
+                </button>
+                <button type="button" data-lfilter="MARINE" data-action="filter-leaderboard" class="lb-filter-btn btn btn-dark touch-target" style="padding:7px 10px;">
+                  Marines
+                </button>
+              </div>
+            </div>
+            <div id="leaderboardList" class="grid-1" style="gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="font-display" style="margin:0 0 10px 0;font-size:16px;font-weight:900;color:#fcd34d;">
+              Account Chronicle Log
+            </h3>
+            <div id="chronicleFeed" class="grid-1 scroll-box" style="gap:8px;max-height:340px;font-size:12px;"></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       ACCOUNT MODAL (USERNAME + PASSWORD REGISTER / LOGIN / LOG OUT)
+       ======================================================================= -->
+  <div id="accountModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 class="font-display" style="margin:0;font-size:18px;font-weight:900;color:#fbbf24;">👤 Player Account</h3>
+        <button type="button" data-action="close-account" class="btn btn-dark touch-target" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div id="activeAccountSummary" style="background:#061222;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:11px;font-size:12px;margin-bottom:12px;"></div>
+
+      <div class="grid-2" style="gap:8px;margin-bottom:12px;">
+        <button type="button" id="authTabRegisterBtn" data-action="switch-auth-tab" data-auth-tab="register" class="btn btn-gold touch-target">
+          + Create Account
+        </button>
+        <button type="button" id="authTabLoginBtn" data-action="switch-auth-tab" data-auth-tab="login" class="btn btn-dark touch-target">
+          🔑 Log In
+        </button>
+      </div>
+
+      <div id="authRegisterBox" style="background:#061222;border:1px solid rgba(251,191,36,0.35);border-radius:12px;padding:12px;display:grid;gap:8px;">
+        <div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#fbbf24;">
+          Create Username &amp; Password
+        </div>
+        <input id="regUsernameInput" type="text" placeholder="Choose Username..." autocomplete="username" class="input-field touch-target" />
+        <input id="regPasswordInput" type="password" placeholder="Create Password (min 4 chars)..." autocomplete="new-password" class="input-field touch-target" />
+        <button type="button" data-action="register-account" class="btn btn-gold touch-target">
+          + Create Account &amp; Stay Signed In
+        </button>
+      </div>
+
+      <div id="authLoginBox" class="hidden" style="background:#061222;border:1px solid rgba(56,189,248,0.35);border-radius:12px;padding:12px;display:grid;gap:8px;">
+        <div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#7dd3fc;">
+          Log In With Username &amp; Password
+        </div>
+        <input id="loginUsernameInput" type="text" placeholder="Existing Username..." autocomplete="username" class="input-field touch-target" />
+        <input id="loginPasswordInput" type="password" placeholder="Enter Password..." autocomplete="current-password" class="input-field touch-target" />
+        <div style="display:flex;gap:8px;">
+          <button type="button" data-action="login-account" class="btn btn-blue touch-target" style="flex:1;">
+            🔑 Log In &amp; Stay Signed In
+          </button>
+          <button type="button" id="btnLogoutAccount" data-action="logout-account" class="btn btn-rose touch-target hidden">
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:12px;">
+        <span>Saved Accounts: <strong id="savedAccountsCountLabel" style="color:#fbbf24;">0</strong></span>
+        <span id="sessionStatusLabel" style="font-weight:800;color:#fbbf24;">Signed Out</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CLASSIC RESET CONFIRMATION MODAL (CLASSIC MODE ONLY)
+       ======================================================================= -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="border-color:rgba(244,63,94,0.6);">
+      <h3 class="font-display" style="margin:0 0 8px 0;font-size:17px;font-weight:900;color:#fda4af;">↺ Reset Classic Run?</h3>
+      <p style="margin:0 0 14px 0;font-size:12px;color:#cbd5e1;line-height:1.5;">
+        Resets your active Classic run stats, 1-spin locks, and island claims for your signed-in account. Online World mode never allows resets.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" data-action="close-reset-modal" class="btn btn-dark touch-target">Cancel</button>
+        <button type="button" data-action="confirm-classic-reset" class="btn btn-rose touch-target">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       RIVAL CODE MODAL
+       ======================================================================= -->
+  <div id="rivalCodeModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="border-color:rgba(56,189,248,0.6);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h3 class="font-display" style="margin:0;font-size:17px;font-weight:900;color:#7dd3fc;">⇄ Rival Code Exchange</h3>
+        <button type="button" data-action="close-rival-code" class="btn btn-dark touch-target" style="padding:6px 10px;">✕</button>
+      </div>
+      <p style="margin:0 0 10px 0;font-size:12px;color:#94a3b8;line-height:1.45;">
+        Export your rival code or paste a friend's rival code to add them to your 1v1 Rival Duel list.
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" data-action="export-rival-code" class="btn btn-blue touch-target">Generate Code</button>
+        <button type="button" data-action="copy-rival-code" class="btn btn-dark touch-target">Copy Code</button>
+      </div>
+      <textarea id="rivalCodeTextarea" rows="3" placeholder="Paste rival code here..." class="input-field" style="margin-bottom:10px;"></textarea>
+      <button type="button" data-action="import-rival-code" class="btn btn-gold touch-target" style="width:100%;">
+        + Import Rival Into Duel Roster
+      </button>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-stack"></div>
+
+  <!-- =======================================================================
+       APPLICATION ENGINE & GAME LOGIC
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'op_grandline_destiny_complete_v1';
+
+      var MARINE_RANKS = [
+        { minPower: 0, minMerit: 0, name: 'Chore Boy', tier: 'LOW RANK' },
+        { minPower: 160, minMerit: 20, name: 'Seaman Recruit', tier: 'LOW RANK' },
+        { minPower: 280, minMerit: 45, name: 'Seaman Apprentice', tier: 'LOW RANK' },
+        { minPower: 420, minMerit: 75, name: 'Seaman', tier: 'LOW RANK' },
+        { minPower: 580, minMerit: 115, name: 'Petty Officer', tier: 'OFFICER' },
+        { minPower: 780, minMerit: 160, name: 'Ensign', tier: 'OFFICER' },
+        { minPower: 1020, minMerit: 215, name: 'Lieutenant', tier: 'OFFICER' },
+        { minPower: 1300, minMerit: 280, name: 'Commander', tier: 'CAPTAIN' },
+        { minPower: 1640, minMerit: 360, name: 'Captain', tier: 'CAPTAIN' },
+        { minPower: 2040, minMerit: 460, name: 'Commodore', tier: 'CAPTAIN' },
+        { minPower: 2500, minMerit: 590, name: 'Rear Admiral', tier: 'TOP BRASS' },
+        { minPower: 3100, minMerit: 750, name: 'Vice Admiral', tier: 'TOP BRASS' },
+        { minPower: 3850, minMerit: 950, name: 'Admiral', tier: 'ADMIRAL' },
+        { minPower: 4800, minMerit: 1220, name: 'Fleet Admiral', tier: 'FLEET ADMIRAL' }
+      ];
+
+      var PIRATE_TIERS = [
+        { minPower: 0, label: 'ROOKIE CAPTAIN', title: 'Pirate Captain' },
+        { minPower: 380, label: 'SUPERNOVA', title: 'Rising Pirate Captain' },
+        { minPower: 900, label: 'WARLORD CLASS', title: 'Renowned Captain' },
+        { minPower: 1850, label: 'YONKO COMMANDER', title: 'Sea Emperor Candidate' },
+        { minPower: 3250, label: 'EMPEROR OF THE SEA', title: 'Yonko Captain' },
+        { minPower: 4800, label: 'PIRATE KING TIER', title: 'King of the Pirates Contender' }
+      ];
+
+      var SHIP_STAGES = [
+        { level: 1, name: 'Caravel Skiff', bonusPower: 40 },
+        { level: 2, name: 'Grand Line Brigantine', bonusPower: 120 },
+        { level: 3, name: 'Galleon Flagship', bonusPower: 250 },
+        { level: 4, name: 'Adam Wood Flagship', bonusPower: 480 }
+      ];
+
+      var WHEEL_STEPS = [
+        {
+          key: 'startTier',
+          title: 'Step 1: Starting Strength Tier',
+          desc: 'Low odds to start strong! Most captains start scrappy and grow over time through training, fruits, and combat.',
+          options: [
+            { label: 'Scrappy Start (+55)', weight: 49, color: '#334155', powerDelta: 55, strDelta: 2, spdDelta: 2 },
+            { label: 'Solid Start (+135)', weight: 27, color: '#0369a1', powerDelta: 135, strDelta: 5, spdDelta: 5 },
+            { label: 'Veteran Start (+250)', weight: 14, color: '#b45309', powerDelta: 250, strDelta: 9, spdDelta: 9 },
+            { label: 'Monster Start (+470)', weight: 7, color: '#7e22ce', powerDelta: 470, strDelta: 14, spdDelta: 14 },
+            { label: 'God-Tier Prodigy (+840)', weight: 3, color: '#dc2626', powerDelta: 840, strDelta: 24, spdDelta: 24 }
+          ]
+        },
+        {
+          key: 'origin',
+          title: 'Step 2: Origin Sea',
+          desc: 'Your birthplace across the six seas.',
+          options: [
+            { label: 'East Blue (+50)', weight: 24, color: '#0284c7', powerDelta: 50, spdDelta: 3 },
+            { label: 'West Blue (+75)', weight: 20, color: '#2563eb', powerDelta: 75, strDelta: 3 },
+            { label: 'North Blue (+85)', weight: 18, color: '#4f46e5', powerDelta: 85, strDelta: 4 },
+            { label: 'South Blue (+95)', weight: 18, color: '#0d9488', powerDelta: 95, spdDelta: 4 },
+            { label: 'Paradise / New World (+165)', weight: 20, color: '#d97706', powerDelta: 165, strDelta: 6, spdDelta: 6 }
+          ]
+        },
+        {
+          key: 'fightingStyle',
+          title: 'Step 3: Combat Style',
+          desc: 'Your primary fighting discipline.',
+          options: [
+            { label: 'Brawler & Iron Fists', weight: 30, color: '#b91c1c', strDelta: 8, powerDelta: 80 },
+            { label: 'Three-Sword / Blade Art', weight: 25, color: '#047857', strDelta: 6, spdDelta: 6, powerDelta: 110 },
+            { label: 'Rokushiki / Martial Arts', weight: 20, color: '#1d4ed8', strDelta: 5, spdDelta: 8, powerDelta: 120 },
+            { label: 'Electro & Marksman', weight: 16, color: '#a16207', spdDelta: 9, powerDelta: 115 },
+            { label: 'Haki & Aura Prodigy', weight: 9, color: '#6d28d9', strDelta: 8, spdDelta: 8, hakiDelta: 3, powerDelta: 190 }
+          ]
+        },
+        {
+          key: 'hakiAffinity',
+          title: 'Step 4: Haki Affinity',
+          desc: 'Initial Haki inclination before dedicated Haki training.',
+          options: [
+            { label: 'Dormant Haki (+1 All)', weight: 40, color: '#334155', obs: 1, arm: 1, conq: 0, powerDelta: 55 },
+            { label: 'Observation Lean (+3 Obs)', weight: 24, color: '#0284c7', obs: 3, arm: 1, conq: 0, powerDelta: 95 },
+            { label: 'Armament Lean (+3 Arm)', weight: 22, color: '#d97706', obs: 1, arm: 3, conq: 0, powerDelta: 105 },
+            { label: 'Supreme King Spark (+2 Conq)', weight: 14, color: '#7e22ce', obs: 2, arm: 2, conq: 2, powerDelta: 175 }
+          ]
+        },
+        {
+          key: 'fruitFate',
+          title: 'Step 5: Early Fruit Fate',
+          desc: 'Mostly unseeded early—discover stronger Devil Fruits later on your voyage.',
+          options: [
+            { label: 'No Fruit Yet (Hunt Later)', weight: 65, color: '#334155', powerDelta: 50 },
+            { label: 'Paramecia Spark', weight: 18, color: '#0d9488', fruitName: 'Bane Bane no Mi', fruitRarity: 'Paramecia', fruitBonus: 170 },
+            { label: 'Zoan Beast', weight: 11, color: '#b45309', fruitName: 'Ushi Ushi: Bison', fruitRarity: 'Zoan', fruitBonus: 240 },
+            { label: 'Mythical / Logia Flare', weight: 6, color: '#7e22ce', fruitName: 'Mera Mera no Mi', fruitRarity: 'Logia', fruitBonus: 420 }
+          ]
+        },
+        {
+          key: 'willOfD',
+          title: 'Step 6: Lineage & Will',
+          desc: 'Bloodline heritage and untamed ambition.',
+          options: [
+            { label: 'Unknown Lineage (+60)', weight: 45, color: '#334155', powerDelta: 60 },
+            { label: 'Noble / Kingdom Blood (+120)', weight: 26, color: '#0369a1', powerDelta: 120 },
+            { label: 'Ancient Clan Echo (+200)', weight: 19, color: '#b45309', powerDelta: 200 },
+            { label: 'Will of D. (+340)', weight: 10, color: '#991b1b', powerDelta: 340, conq: 1 }
+          ]
+        },
+        {
+          key: 'goalOrVow',
+          title: 'Step 7: Conqueror Goal / Voyage Event',
+          desc: 'One-spin lock for your defining vow or early voyage event.',
+          options: [
+            { label: 'Find the All Blue / Map Every Sea', weight: 30, color: '#0284c7', powerDelta: 110, spdDelta: 4 },
+            { label: 'Become Strongest Swordsman / Fighter', weight: 28, color: '#b91c1c', powerDelta: 140, strDelta: 6 },
+            { label: 'Topple Corrupt Tyrants', weight: 24, color: '#047857', powerDelta: 130, strDelta: 4, spdDelta: 4 },
+            { label: 'Claim King / Fleet Admiral', weight: 18, color: '#7e22ce', powerDelta: 210, hakiDelta: 2 }
+          ]
+        },
+        {
+          key: 'signatureMove',
+          title: 'Step 8: Signature Technique',
+          desc: 'Final creation roll to lock in your signature finisher.',
+          options: [
+            { label: 'Gale Impact (+90)', weight: 34, color: '#0369a1', powerDelta: 90, strDelta: 3, spdDelta: 3 },
+            { label: 'Dragon Fang Slash (+150)', weight: 28, color: '#047857', powerDelta: 150, strDelta: 6 },
+            { label: 'Thunderous Tempest (+220)', weight: 22, color: '#b45309', powerDelta: 220, strDelta: 7, spdDelta: 7 },
+            { label: 'Supreme King Gatling (+350)', weight: 16, color: '#6d28d9', powerDelta: 350, strDelta: 10, hakiDelta: 2 }
+          ]
+        }
+      ];
+
+      var DEVIL_FRUIT_POOL = [
+        { id: 'gomu', name: 'Gomu Gomu / Nika Echo', rarity: 'Mythical Zoan', bonus: 520 },
+        { id: 'mera', name: 'Mera Mera no Mi', rarity: 'Logia', bonus: 430 },
+        { id: 'hie', name: 'Hie Hie no Mi', rarity: 'Logia', bonus: 450 },
+        { id: 'goro', name: 'Goro Goro no Mi', rarity: 'Logia', bonus: 470 },
+        { id: 'ope', name: 'Ope Ope no Mi', rarity: 'Paramecia', bonus: 410 },
+        { id: 'mochi', name: 'Mochi Mochi no Mi', rarity: 'Special Paramecia', bonus: 390 },
+        { id: 'magu', name: 'Magu Magu no Mi', rarity: 'Logia', bonus: 500 },
+        { id: 'tori', name: 'Tori Tori: Phoenix', rarity: 'Mythical Zoan', bonus: 480 },
+        { id: 'ito', name: 'Ito Ito no Mi', rarity: 'Paramecia', bonus: 320 },
+        { id: 'suna', name: 'Suna Suna no Mi', rarity: 'Logia', bonus: 310 }
+      ];
+
+      var CREW_CANDIDATES = [
+        { id: 'zoro', name: 'Roronoa Zoro', role: 'Swordsman', power: 460 },
+        { id: 'nami', name: 'Nami', role: 'Navigator', power: 240 },
+        { id: 'usopp', name: 'Usopp', role: 'Sniper', power: 220 },
+        { id: 'sanji', name: 'Vinsmoke Sanji', role: 'Commander', power: 440 },
+        { id: 'law', name: 'Trafalgar Law', role: 'Commander', power: 510 },
+        { id: 'beckman', name: 'Benn Beckman', role: 'Commander', power: 580 },
+        { id: 'katakuri', name: 'Charlotte Katakuri', role: 'Commander', power: 550 },
+        { id: 'king', name: 'King the Wildfire', role: 'Commander', power: 530 }
+      ];
+
+      var MARINE_OPERATIONS = [
+        { id: 'patrol', title: 'Sea Lane Patrol', desc: 'Escort merchant convoys and keep shipping lanes safe.', merit: 25, powerGain: 45, strGain: 2, spdGain: 2 },
+        { id: 'pirate-hunt', title: 'Pirate Suppression Raid', desc: 'Intercept outlaw crews operating near Marine bases.', merit: 45, powerGain: 85, strGain: 4, spdGain: 3 },
+        { id: 'impel-drill', title: 'Impel & HQ Combat Drill', desc: 'High-intensity Marine officer conditioning and Haki drill.', merit: 65, powerGain: 120, strGain: 5, spdGain: 5, hakiGain: 1 },
+        { id: 'yonko-standoff', title: 'Emperor Frontline Stand', desc: 'Hold the line against high-bounty pirate fleets.', merit: 100, powerGain: 190, strGain: 8, spdGain: 7, hakiGain: 2 }
+      ];
+
+      var COMBAT_DIFFICULTIES = [
+        { id: 'no-diff', label: 'No Diff', mult: 0.45, rewardMult: 0.6 },
+        { id: 'low-diff', label: 'Low Diff', mult: 0.72, rewardMult: 0.85 },
+        { id: 'mid-diff', label: 'Mid Diff', mult: 1.0, rewardMult: 1.0 },
+        { id: 'high-diff', label: 'High Diff', mult: 1.32, rewardMult: 1.3 },
+        { id: 'very-high-diff', label: 'Very High', mult: 1.65, rewardMult: 1.6 },
+        { id: 'extreme-diff', label: 'Extreme Diff', mult: 2.1, rewardMult: 2.1 }
+      ];
+
+      var DEFAULT_RIVALS = [
+        { id: 'rival-kid', name: 'Eustass Kid', faction: 'PIRATE', power: 920, bounty: 3000000000, wins: 0, losses: 0 },
+        { id: 'rival-law', name: 'Trafalgar D. Water Law', faction: 'PIRATE', power: 1080, bounty: 3000000000, wins: 0, losses: 0 },
+        { id: 'rival-akainu', name: 'Fleet Admiral Akainu', faction: 'MARINE', power: 2450, bounty: 5000000000, wins: 0, losses: 0 },
+        { id: 'rival-shanks', name: 'Red-Haired Shanks', faction: 'PIRATE', power: 2750, bounty: 4048900000, wins: 0, losses: 0 }
+      ];
+
+      /* 42 CANON ISLANDS ACROSS EAST BLUE, WEST BLUE, NORTH BLUE, SOUTH BLUE, PARADISE & NEW WORLD */
+      var DEFAULT_TERRITORIES = [
+        { id: 'dawn', name: 'Dawn Island', sea: 'East Blue', ruler: 'East Blue Garrison', power: 110, bounty: 20000000 },
+        { id: 'shells', name: 'Shells Town', sea: 'East Blue', ruler: 'Marine 153rd Branch', power: 140, bounty: 30000000 },
+        { id: 'orange', name: 'Orange Town', sea: 'East Blue', ruler: 'Buggy Pirates', power: 170, bounty: 35000000 },
+        { id: 'syrup', name: 'Syrup Village', sea: 'East Blue', ruler: 'Black Cat Remnants', power: 190, bounty: 40000000 },
+        { id: 'baratie', name: 'Baratie', sea: 'East Blue', ruler: 'Ocean Chefs Guild', power: 230, bounty: 55000000 },
+        { id: 'arlong', name: 'Cocoyashi / Arlong Park', sea: 'East Blue', ruler: 'Arlong Crew', power: 260, bounty: 75000000 },
+        { id: 'loguetown', name: 'Loguetown', sea: 'East Blue', ruler: 'Marine Base G-13', power: 340, bounty: 110000000 },
+
+        { id: 'ohara', name: 'Ohara Ruins', sea: 'West Blue', ruler: 'Cipher Pol Watch', power: 520, bounty: 210000000 },
+        { id: 'swallow', name: 'Swallow Island', sea: 'West Blue', ruler: 'West Blue Patrol', power: 480, bounty: 190000000 },
+        { id: 'kuraigana', name: 'Kuraigana Island', sea: 'West Blue', ruler: 'Sword Domain Wardens', power: 1680, bounty: 1400000000 },
+        { id: 'thriller-bark', name: 'Thriller Bark', sea: 'West Blue', ruler: 'Moria Shadow Fleet', power: 1050, bounty: 680000000 },
+
+        { id: 'flevance', name: 'Flevance Basin', sea: 'North Blue', ruler: 'Amber Lead Watch', power: 710, bounty: 330000000 },
+        { id: 'german-13', name: 'Germa Mobile State', sea: 'North Blue', ruler: 'Germa 66 Knights', power: 1580, bounty: 1300000000 },
+        { id: 'minnion', name: 'Minion Island', sea: 'North Blue', ruler: 'Donquixote Outpost', power: 880, bounty: 460000000 },
+        { id: 'spider-miles', name: 'Spider Miles', sea: 'North Blue', ruler: 'North Blue Syndicate', power: 620, bounty: 270000000 },
+
+        { id: 'toroa', name: 'Toroa Island', sea: 'South Blue', ruler: 'South Blue Fleet', power: 560, bounty: 230000000 },
+        { id: 'karai-bari', name: 'Karai Bari Island', sea: 'South Blue', ruler: 'Cross Guild Outpost', power: 1890, bounty: 1750000000 },
+        { id: 'lvneel', name: 'Lvneel Kingdom', sea: 'South Blue', ruler: 'Lvneel Royal Guard', power: 640, bounty: 280000000 },
+        { id: 'briss', name: 'Briss Kingdom', sea: 'South Blue', ruler: 'South Blue Royal Guard', power: 600, bounty: 260000000 },
+
+        { id: 'reverse', name: 'Reverse Mountain & Twin Capes', sea: 'Paradise', ruler: 'Lighthouse Wardens', power: 360, bounty: 130000000 },
+        { id: 'whiskey', name: 'Whiskey Peak', sea: 'Paradise', ruler: 'Baroque Works Vanguard', power: 410, bounty: 150000000 },
+        { id: 'little-garden', name: 'Little Garden', sea: 'Paradise', ruler: 'Giant Warriors', power: 540, bounty: 220000000 },
+        { id: 'drum', name: 'Drum Island', sea: 'Paradise', ruler: 'Sakura Kingdom Guard', power: 580, bounty: 240000000 },
+        { id: 'alabasta', name: 'Alabasta', sea: 'Paradise', ruler: 'Royal Sand Guard', power: 690, bounty: 320000000 },
+        { id: 'jaya', name: 'Jaya & Mock Town', sea: 'Paradise', ruler: 'Mock Town Outlaws', power: 740, bounty: 360000000 },
+        { id: 'skypiea', name: 'Skypiea', sea: 'Paradise', ruler: 'Sky Knight Force', power: 820, bounty: 420000000 },
+        { id: 'long-ring', name: 'Long Ring Long Land', sea: 'Paradise', ruler: 'Foxy Pirates', power: 780, bounty: 390000000 },
+        { id: 'water-7', name: 'Water 7', sea: 'Paradise', ruler: 'Galley-La Shipwrights', power: 910, bounty: 500000000 },
+        { id: 'enies-lobby', name: 'Enies Lobby', sea: 'Paradise', ruler: 'Cipher Pol Judiciary', power: 1120, bounty: 750000000 },
+        { id: 'sabaody', name: 'Sabaody Archipelago', sea: 'Paradise', ruler: 'Marine HQ Response', power: 1280, bounty: 920000000 },
+        { id: 'impel-down', name: 'Impel Down Waters', sea: 'Paradise', ruler: 'Great Prison Fleet', power: 2400, bounty: 2700000000 },
+
+        { id: 'fishman', name: 'Fish-Man Island', sea: 'New World', ruler: 'Neptune Guard', power: 1420, bounty: 1100000000 },
+        { id: 'punk-hazard', name: 'Punk Hazard', sea: 'New World', ruler: 'Caesar Lab Guards', power: 1540, bounty: 1250000000 },
+        { id: 'dressrosa', name: 'Dressrosa', sea: 'New World', ruler: 'Donquixote Family', power: 1720, bounty: 1500000000 },
+        { id: 'zou', name: 'Zou', sea: 'New World', ruler: 'Mink Guardians', power: 1850, bounty: 1700000000 },
+        { id: 'whole-cake', name: 'Whole Cake Island', sea: 'New World', ruler: 'Big Mom Pirates', power: 2350, bounty: 2600000000 },
+        { id: 'wano', name: 'Wano Country', sea: 'New World', ruler: 'Kozuki & Samurai Forces', power: 2550, bounty: 3000000000 },
+        { id: 'hachinosu', name: 'Hachinosu (Pirate Island)', sea: 'New World', ruler: 'Blackbeard Pirates', power: 2700, bounty: 3300000000 },
+        { id: 'egghead', name: 'Egghead Island', sea: 'New World', ruler: 'Vegapunk & Seraphim', power: 2620, bounty: 3200000000 },
+        { id: 'elbaf', name: 'Elbaf', sea: 'New World', ruler: 'Giant Warrior Nation', power: 2850, bounty: 3600000000 },
+        { id: 'lodestar', name: 'Lodestar Island', sea: 'New World', ruler: 'Final Log Pose Keepers', power: 3100, bounty: 4200000000 },
+        { id: 'laughtale', name: 'Laugh Tale', sea: 'New World', ruler: 'Unclaimed Final Island', power: 3600, bounty: 5000000000 }
+      ];
+
+      function createBlankAccount(playerName, password, faction) {
+        var pName = playerName || '';
+        var pWord = password || '';
+        var fac = faction === 'MARINE' ? 'MARINE' : 'PIRATE';
+        return {
+          id: 'acc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          playerName: pName,
+          password: pWord,
+          charName: fac === 'MARINE'
+            ? (pName ? 'Chore Boy ' + pName : 'Chore Boy')
+            : (pName ? pName + ' D. Vane' : 'Pirate Captain'),
+          shipName: fac === 'MARINE' ? 'Marine Patrol Cutter' : 'Thousand Vane',
+          shipLevel: 1,
+          faction: fac,
+          basePower: 70,
+          strength: 10,
+          speed: 10,
+          haki: { observation: 0, armament: 0, conquerors: 0 },
+          awakenedFruit: false,
+          equippedFruit: null,
+          fruitStash: [],
+          crew: [],
+          merit: 0,
+          conqueredIslands: [],
+          duelWins: 0,
+          duelLosses: 0,
+          lockedSteps: {},
+          stepResults: {},
+          lastNextAction: null,
+          chronicle: []
+        };
+      }
+
+      function normalizeAccount(raw) {
+        var r = raw && typeof raw === 'object' ? raw : {};
+        var base = createBlankAccount(r.playerName || '', r.password || '', r.faction || 'PIRATE');
+        var out = Object.assign({}, base, r);
+        out.basePower = Math.max(50, Number(out.basePower || 70));
+        out.strength = Math.max(1, Number(out.strength || 10));
+        out.speed = Math.max(1, Number(out.speed || 10));
+        out.shipLevel = Math.min(4, Math.max(1, Number(out.shipLevel || 1)));
+        out.merit = Math.max(0, Number(out.merit || 0));
+        out.duelWins = Math.max(0, Number(out.duelWins || 0));
+        out.duelLosses = Math.max(0, Number(out.duelLosses || 0));
+        out.haki = {
+          observation: Math.max(0, Number(r.haki && r.haki.observation ? r.haki.observation : 0)),
+          armament: Math.max(0, Number(r.haki && r.haki.armament ? r.haki.armament : 0)),
+          conquerors: Math.max(0, Number(r.haki && r.haki.conquerors ? r.haki.conquerors : 0))
+        };
+        out.fruitStash = Array.isArray(r.fruitStash) ? r.fruitStash.slice() : [];
+        out.crew = Array.isArray(r.crew) ? r.crew.slice(0, 6) : [];
+        out.conqueredIslands = out.faction === 'MARINE'
+          ? []
+          : (Array.isArray(r.conqueredIslands) ? r.conqueredIslands.slice() : []);
+        out.lockedSteps = r.lockedSteps && typeof r.lockedSteps === 'object' ? Object.assign({}, r.lockedSteps) : {};
+        out.stepResults = r.stepResults && typeof r.stepResults === 'object' ? Object.assign({}, r.stepResults) : {};
+        out.chronicle = Array.isArray(r.chronicle) ? r.chronicle.slice(0, 60) : [];
+        return out;
+      }
+
+      var state = {
+        gameMode: 'classic',
+        activeTab: 'destiny',
+        currentStepIndex: 0,
+        selectedSea: 'ALL',
+        crewRoleFilter: 'ALL',
+        leaderboardFilter: 'ALL',
+        clashMode: 'territory',
+        difficultyId: 'mid-diff',
+        marineWheelType: 'duty',
+        selectedTerritoryId: 'wano',
+        selectedRivalId: 'rival-kid',
+        isSpinning: false,
+        isAuthenticated: false,
+        character: createBlankAccount('', '', 'PIRATE'),
+        world: {
+          activeAccountId: null,
+          accounts: [],
+          territories: JSON.parse(JSON.stringify(DEFAULT_TERRITORIES)),
+          rivals: JSON.parse(JSON.stringify(DEFAULT_RIVALS))
+        }
+      };
+
+      function showToast(msg, tone) {
+        var box = document.getElementById('toastContainer');
+        if (!box) return;
+        var el = document.createElement('div');
+        var bg = '#0f294a';
+        var col = '#e0f2fe';
+        if (tone === 'success') { bg = '#064e3b'; col = '#d1fae5'; }
+        else if (tone === 'legendary') { bg = '#78350f'; col = '#fef3c7'; }
+        else if (tone === 'warn') { bg = '#881337'; col = '#ffe4e6'; }
+        el.className = 'toast-item';
+        el.style.background = bg;
+        el.style.color = col;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 2700);
+      }
+
+      function addChronicle(acc, text) {
+        if (!acc) return;
+        var stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        var list = Array.isArray(acc.chronicle) ? acc.chronicle : [];
+        acc.chronicle = [{ id: String(Date.now()) + '-' + Math.random(), time: stamp, text: text }].concat(list).slice(0, 60);
+      }
+
+      function computeAccountPower(acc) {
+        var a = normalizeAccount(acc);
+        var ship = SHIP_STAGES.find(function (s) { return s.level === a.shipLevel; }) || SHIP_STAGES[0];
+        var crewPower = a.crew.reduce(function (sum, c) { return sum + Number(c.power || 0); }, 0);
+        var fruitPower = (a.equippedFruit ? Number(a.equippedFruit.bonus || 0) : 0) + (a.awakenedFruit ? 260 : 0);
+        var hakiTotal = a.haki.observation + a.haki.armament + a.haki.conquerors;
+        var hakiPower = hakiTotal * 28;
+        var statPower = a.strength * 9 + a.speed * 9;
+        var islandBonus = a.faction === 'PIRATE' ? a.conqueredIslands.length * 75 : 0;
+        var meritBonus = a.faction === 'MARINE' ? Math.floor(a.merit * 1.4) : 0;
+
+        var totalPower = Math.max(
+          80,
+          Math.round(a.basePower + ship.bonusPower + crewPower + fruitPower + hakiPower + statPower + islandBonus + meritBonus)
+        );
+
+        var rankName = 'Pirate Captain';
+        var tierBadge = 'ROOKIE CAPTAIN';
+        var nextMilestoneText = '';
+        var progressPct = 10;
+
+        if (a.faction === 'MARINE') {
+          var curRank = MARINE_RANKS[0];
+          var nextRank = null;
+          for (var i = 0; i < MARINE_RANKS.length; i++) {
+            var r = MARINE_RANKS[i];
+            if (totalPower >= r.minPower && a.merit >= r.minMerit) {
+              curRank = r;
+              nextRank = MARINE_RANKS[i + 1] || null;
+            }
+          }
+          rankName = curRank.name;
+          tierBadge = curRank.tier;
+          if (nextRank) {
+            nextMilestoneText = 'Next: ' + nextRank.name + ' (' + nextRank.minPower + ' PWR / ' + nextRank.minMerit + ' Merit)';
+            var pRatio = Math.min(1, totalPower / Math.max(1, nextRank.minPower));
+            var mRatio = Math.min(1, a.merit / Math.max(1, nextRank.minMerit));
+            progressPct = Math.max(6, Math.round(((pRatio + mRatio) / 2) * 100));
+          } else {
+            nextMilestoneText = 'Fleet Admiral Rank Reached';
+            progressPct = 100;
+          }
+        } else {
+          var curTier = PIRATE_TIERS[0];
+          var nextTier = null;
+          for (var j = 0; j < PIRATE_TIERS.length; j++) {
+            var t = PIRATE_TIERS[j];
+            if (totalPower >= t.minPower) {
+              curTier = t;
+              nextTier = PIRATE_TIERS[j + 1] || null;
+            }
+          }
+          rankName = curTier.title;
+          tierBadge = curTier.label;
+          if (nextTier) {
+            nextMilestoneText = 'Next Tier: ' + nextTier.minPower + ' PWR';
+            progressPct = Math.max(6, Math.min(100, Math.round((totalPower / nextTier.minPower) * 100)));
+          } else {
+            nextMilestoneText = 'Top Pirate Tier Reached';
+            progressPct = 100;
+          }
+        }
+
+        var bounty = Math.round(
+          15000000 +
+          totalPower * 1450000 +
+          (a.faction === 'PIRATE' ? a.conqueredIslands.length * 180000000 : 0) +
+          (a.equippedFruit ? Number(a.equippedFruit.bonus || 0) * 900000 : 0)
+        );
+
+        return {
+          totalPower: totalPower,
+          rankName: rankName,
+          tierBadge: tierBadge,
+          bounty: bounty,
+          hakiTotal: hakiTotal,
+          nextMilestoneText: nextMilestoneText,
+          progressPct: progressPct,
+          breakdownText:
+            'Base ' + a.basePower +
+            ' + Stats ' + statPower +
+            ' + Haki ' + hakiPower +
+            ' + Fruit ' + fruitPower +
+            ' + Crew ' + crewPower +
+            ' + Ship ' + ship.bonusPower +
+            (a.faction === 'PIRATE' ? ' + Islands ' + islandBonus : ' + Merit ' + meritBonus)
+        };
+      }
+
+      function saveState() {
+        try {
+          var payload = {
+            gameMode: state.gameMode,
+            isAuthenticated: state.isAuthenticated,
+            activeAccountId: state.isAuthenticated ? state.world.activeAccountId : null,
+            accounts: state.world.accounts,
+            territories: state.world.territories,
+            rivals: state.world.rivals
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage exceptions
+        }
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.gameMode === 'online' || parsed.gameMode === 'classic') {
+            state.gameMode = parsed.gameMode;
+          }
+          if (Array.isArray(parsed.territories) && parsed.territories.length === DEFAULT_TERRITORIES.length) {
+            state.world.territories = parsed.territories;
+          }
+          if (Array.isArray(parsed.rivals) && parsed.rivals.length > 0) {
+            state.world.rivals = parsed.rivals;
+          }
+          if (Array.isArray(parsed.accounts)) {
+            state.world.accounts = parsed.accounts.map(normalizeAccount);
+          }
+          var found = parsed.activeAccountId
+            ? state.world.accounts.find(function (a) { return a.id === parsed.activeAccountId && a.playerName && a.password; })
+            : null;
+          if (found && parsed.isAuthenticated) {
+            state.isAuthenticated = true;
+            state.world.activeAccountId = found.id;
+            state.character = normalizeAccount(JSON.parse(JSON.stringify(found)));
+          }
+        } catch (err) {
+          state.isAuthenticated = false;
+        }
+      }
+
+      function syncTerritoryOwnership() {
+        var baseMap = {};
+        DEFAULT_TERRITORIES.forEach(function (t) {
+          baseMap[t.id] = JSON.parse(JSON.stringify(t));
+        });
+
+        state.world.territories.forEach(function (t) {
+          var b = baseMap[t.id];
+          if (b && !t.customHolder) {
+            t.ruler = b.ruler;
+            t.power = b.power;
+            t.bounty = b.bounty;
+          }
+        });
+
+        state.world.accounts.forEach(function (acc) {
+          if (acc.faction !== 'PIRATE') return;
+          var m = computeAccountPower(acc);
+          (acc.conqueredIslands || []).forEach(function (islandName) {
+            var target = state.world.territories.find(function (t) { return t.name === islandName; });
+            if (target) {
+              target.ruler = acc.charName + ' (' + acc.playerName + ')';
+              target.power = Math.max(target.power, m.totalPower);
+              target.bounty = Math.max(target.bounty, m.bounty);
+              target.customHolder = true;
+            }
+          });
+        });
+      }
+
+      function syncActiveAccount() {
+        if (state.isAuthenticated && state.character.playerName && state.character.password) {
+          state.character = normalizeAccount(state.character);
+          var snap = JSON.parse(JSON.stringify(state.character));
+          var idx = state.world.accounts.findIndex(function (a) { return a.id === snap.id; });
+          if (idx >= 0) state.world.accounts[idx] = snap;
+          else state.world.accounts.unshift(snap);
+          state.world.activeAccountId = snap.id;
+          syncTerritoryOwnership();
+        }
+        saveState();
+      }
+
+      function requireSignIn() {
+        if (state.isAuthenticated && state.character.playerName && state.character.password) {
+          return true;
+        }
+        openAccountModal('register');
+        showToast('Create a username & password or log in first!', 'warn');
+        return false;
+      }
+
+      function pickWeighted(options) {
+        var total = options.reduce(function (s, o) { return s + Math.max(1, Number(o.weight || 1)); }, 0);
+        var r = Math.random() * total;
+        for (var i = 0; i < options.length; i++) {
+          r -= Math.max(1, Number(options[i].weight || 1));
+          if (r <= 0) return options[i];
+        }
+        return options[options.length - 1];
+      }
+
+      function drawWheel(canvasId, items, highlightIndex) {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width;
+        var h = canvas.height;
+        var cx = w / 2;
+        var cy = h / 2;
+        var rad = Math.min(cx, cy) - 6;
+
+        ctx.clearRect(0, 0, w, h);
+        var count = items.length;
+        var arc = (Math.PI * 2) / count;
+
+        for (var i = 0; i < count; i++) {
+          var startAngle = -Math.PI / 2 + i * arc;
+          var endAngle = startAngle + arc;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, rad, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = items[i].color || (i % 2 === 0 ? '#0f294a' : '#1e3a5f');
+          ctx.fill();
+
+          ctx.lineWidth = i === highlightIndex ? 4 : 2;
+          ctx.strokeStyle = i === highlightIndex ? '#fbbf24' : '#061120';
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(startAngle + arc / 2);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px sans-serif';
+          var txt = String(items[i].label || items[i].name || '').slice(0, 22);
+          ctx.fillText(txt, rad - 12, 4);
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 19, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#071424';
+        ctx.stroke();
+      }
+
+      function spinAnimation(canvasId, items, targetIdx, done) {
+        if (state.isSpinning) return;
+        state.isSpinning = true;
+        var frame = 0;
+        var total = 24;
+
+        function tick() {
+          frame++;
+          var idx = frame < total ? frame % items.length : targetIdx;
+          drawWheel(canvasId, items, idx);
+          if (frame < total) {
+            setTimeout(tick, Math.min(95, 22 + frame * 2.6));
+          } else {
+            state.isSpinning = false;
+            done(items[targetIdx]);
+          }
+        }
+        tick();
+      }
+
+      function renderAll() {
+        var signedIn = Boolean(state.isAuthenticated && state.character.playerName && state.character.password);
+        var acc = state.character;
+        var isMarine = acc.faction === 'MARINE';
+        var m = computeAccountPower(acc);
+
+        document.getElementById('brandIcon').textContent = isMarine ? '⚓' : '🏴‍☠️';
+        document.getElementById('headerAccountLabel').textContent = signedIn ? acc.playerName : 'Sign In / Create';
+        document.getElementById('headerFactionBadge').textContent = acc.faction;
+        document.getElementById('headerFactionBadge').style.color = isMarine ? '#38bdf8' : '#fbbf24';
+        document.getElementById('headerRankBadge').textContent = m.rankName + ' • ' + m.totalPower.toLocaleString() + ' PWR';
+        document.getElementById('headerModeBadge').textContent = state.gameMode === 'online' ? '🌐 Online World' : 'Classic Mode';
+
+        var btnClassic = document.getElementById('btnModeClassic');
+        var btnOnline = document.getElementById('btnModeOnline');
+        var btnReset = document.getElementById('btnClassicReset');
+
+        if (state.gameMode === 'online') {
+          btnOnline.className = 'btn btn-emerald touch-target';
+          btnOnline.style.padding = '7px 11px';
+          btnClassic.className = 'btn btn-dark touch-target';
+          btnClassic.style.padding = '7px 11px';
+          btnClassic.style.background = 'transparent';
+          btnClassic.style.borderColor = 'transparent';
+          btnReset.classList.add('hidden');
+        } else {
+          btnClassic.className = 'btn btn-gold touch-target';
+          btnClassic.style.padding = '7px 11px';
+          btnOnline.className = 'btn btn-dark touch-target';
+          btnOnline.style.padding = '7px 11px';
+          btnOnline.style.background = 'transparent';
+          btnOnline.style.borderColor = 'transparent';
+          btnReset.classList.remove('hidden');
+        }
+
+        var gate = document.getElementById('authGateBanner');
+        var workspace = document.getElementById('mainWorkspace');
+        if (signedIn) {
+          gate.classList.add('hidden');
+          workspace.style.opacity = '1';
+          workspace.style.pointerEvents = 'auto';
+        } else {
+          gate.classList.remove('hidden');
+          workspace.style.opacity = '0.45';
+          workspace.style.pointerEvents = 'none';
+        }
+
+        var posterEl = document.getElementById('posterCard');
+        posterEl.className = isMarine ? 'poster-card-marine' : 'poster-card';
+        document.getElementById('posterHeaderLabel').textContent = isMarine ? 'MARINE DOSSIER • WORLD GOV' : 'WANTED • DEAD OR ALIVE';
+        document.getElementById('posterTierBadge').textContent = m.tierBadge;
+        document.getElementById('posterAvatarBox').textContent = isMarine ? '⚓' : '🏴‍☠️';
+        document.getElementById('posterCharName').textContent = signedIn ? acc.charName : 'Unclaimed Captain';
+        document.getElementById('posterAccountName').textContent = signedIn ? acc.playerName : 'Not Signed In';
+        document.getElementById('posterRankLine').textContent = m.rankName + ' • ' + acc.shipName;
+        document.getElementById('posterBountyLabel').textContent = isMarine ? 'Marine Merit & Bounty' : 'Current Bounty';
+        document.getElementById('posterBountyValue').textContent = isMarine
+          ? (acc.merit.toLocaleString() + ' Merit (' + m.bounty.toLocaleString() + ' ฿)')
+          : (m.bounty.toLocaleString() + ' ฿');
+        document.getElementById('posterMilestoneLabel').textContent = m.nextMilestoneText;
+
+        var bar = document.getElementById('posterMilestoneBar');
+        bar.style.width = m.progressPct + '%';
+        bar.className = isMarine ? 'progress-fill progress-fill-marine' : 'progress-fill';
+
+        document.getElementById('posterPowerValue').textContent = m.totalPower.toLocaleString();
+        document.getElementById('posterSecondaryLabel').textContent = isMarine ? 'CONQUEST' : 'ISLANDS';
+        document.getElementById('posterSecondaryValue').textContent = isMarine ? 'No Claim' : (acc.conqueredIslands.length + ' / 42');
+        document.getElementById('posterStrSpdValue').textContent = acc.strength + ' / ' + acc.speed;
+        document.getElementById('posterDuelValue').textContent = acc.duelWins + 'W-' + acc.duelLosses + 'L';
+        document.getElementById('posterFruitValue').textContent = acc.equippedFruit
+          ? (acc.equippedFruit.name + (acc.awakenedFruit ? ' [Awakened]' : ''))
+          : 'None';
+        document.getElementById('posterHakiValue').textContent =
+          'Obs ' + acc.haki.observation + ' • Arm ' + acc.haki.armament + ' • Conq ' + acc.haki.conquerors;
+        document.getElementById('posterPowerBreakdown').textContent = m.breakdownText;
+
+        var btnPirate = document.getElementById('btnChoosePirate');
+        var btnMarine = document.getElementById('btnChooseMarine');
+        var fBox = document.getElementById('factionExplanationBox');
+        if (isMarine) {
+          btnMarine.className = 'btn btn-blue touch-target';
+          btnPirate.className = 'btn btn-dark touch-target';
+          fBox.textContent = 'Marines start low (Chore Boy) and promote up to Fleet Admiral via Marine-only spins and operations—without claiming personal islands.';
+        } else {
+          btnPirate.className = 'btn btn-gold touch-target';
+          btnMarine.className = 'btn btn-dark touch-target';
+          fBox.textContent = 'Pirates start as a Pirate Captain with low odds of starting strong, growing over time through training, fruits, crew, duels, and island conquest.';
+        }
+
+        var lockedCount = Object.keys(acc.lockedSteps || {}).length;
+        document.getElementById('lockedRollsSummary').textContent = lockedCount + ' / ' + WHEEL_STEPS.length + ' Creation Rolls';
+
+        renderDestinyTab();
+        renderNextWheel();
+        renderTrainingTab();
+        renderConquestTab();
+        renderCrewAndMarineTab();
+        renderWorldTab();
+      }
+
+      function renderDestinyTab() {
+        var acc = state.character;
+        var pills = document.getElementById('destinyStepPills');
+        pills.innerHTML = '';
+
+        WHEEL_STEPS.forEach(function (step, idx) {
+          var locked = Boolean(acc.lockedSteps[step.key]);
+          var active = idx === state.currentStepIndex;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.action = 'select-destiny-step';
+          btn.dataset.stepIndex = String(idx);
+          btn.className = 'btn touch-target';
+          btn.style.display = 'block';
+          btn.style.textAlign = 'left';
+          btn.style.padding = '8px 10px';
+          btn.style.background = active ? 'rgba(245,158,11,0.18)' : '#061222';
+          btn.style.borderColor = active ? '#fbbf24' : 'rgba(148,163,184,0.2)';
+          btn.style.color = '#f8fafc';
+          var shortTitle = step.title.split(':')[1] || step.title;
+          btn.innerHTML =
+            '<div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (idx + 1) + '.' + shortTitle + '</div>' +
+            '<div style="font-size:10px;font-weight:800;margin-top:2px;color:' + (locked ? '#fb7185' : '#34d399') + ';">' +
+            (locked ? '🔒 1x DONE' : '● 1 Spin Ready') + '</div>';
+          pills.appendChild(btn);
+        });
+
+        var cur = WHEEL_STEPS[state.currentStepIndex] || WHEEL_STEPS[0];
+        var isLocked = Boolean(acc.lockedSteps[cur.key]);
+        var badge = document.getElementById('currentStepLockBadge');
+        if (isLocked) {
+          badge.textContent = '🔒 LOCKED • 1X DONE';
+          badge.className = 'pill pill-rose';
+        } else {
+          badge.textContent = 'AVAILABLE • 1 SPIN';
+          badge.className = 'pill pill-emerald';
+        }
+
+        document.getElementById('destinyStepTitle').textContent = cur.title;
+        document.getElementById('destinyStepDesc').textContent = cur.desc;
+        document.getElementById('destinyStepResultBox').textContent = acc.stepResults[cur.key] || 'No roll recorded yet for this step.';
+
+        var spinBtn = document.getElementById('btnSpinDestinyStep');
+        spinBtn.disabled = isLocked || state.isSpinning;
+        spinBtn.textContent = isLocked ? '🔒 Locked (1x Done)' : '🎡 Spin This Roll (1-Spin Lock)';
+
+        drawWheel('destinyWheelCanvas', cur.options, -1);
+      }
+
+      function getNextWheelSlices() {
+        var isMarine = state.character.faction === 'MARINE';
+        var slices = [
+          { key: 'haki', label: 'Train Haki', color: '#7e22ce', tab: 'training' },
+          { key: 'fruit', label: 'Get Devil Fruit', color: '#be185d', tab: 'training' },
+          { key: 'strength', label: 'Train Strength', color: '#b91c1c', tab: 'training' },
+          { key: 'speed', label: 'Train Speed', color: '#0369a1', tab: 'training' }
+        ];
+        if (isMarine) {
+          slices.push({ key: 'marine-op', label: 'Marine Operation', color: '#1d4ed8', tab: 'crew' });
+          slices.push({ key: 'marine-spin', label: 'Rank Patrol / Suppress', color: '#0f766e', tab: 'crew' });
+        } else {
+          slices.push({ key: 'conquer', label: 'Conquer / Raid Island', color: '#b45309', tab: 'conquest' });
+          slices.push({ key: 'duel', label: 'Rival Duel', color: '#047857', tab: 'conquest' });
+        }
+        return slices;
+      }
+
+      function renderNextWheel() {
+        var slices = getNextWheelSlices();
+        var isMarine = state.character.faction === 'MARINE';
+        document.getElementById('nextSlicesSummary').textContent = isMarine
+          ? 'Train Haki • Get Devil Fruit • Train Strength • Train Speed • Marine Operation • Rank Patrol / Suppress'
+          : 'Train Haki • Get Devil Fruit • Train Strength • Train Speed • Conquer / Raid Island • Rival Duel';
+        drawWheel('nextWheelCanvas', slices, -1);
+
+        var jumpBtn = document.getElementById('btnJumpNextAction');
+        if (state.character.lastNextAction) {
+          jumpBtn.disabled = false;
+          jumpBtn.textContent = 'Open ' + state.character.lastNextAction.label + ' →';
+        } else {
+          jumpBtn.disabled = true;
+          jumpBtn.textContent = 'Open Action →';
+        }
+      }
+
+      function renderTrainingTab() {
+        var acc = state.character;
+        document.getElementById('statStrengthVal').textContent = String(acc.strength);
+        document.getElementById('statSpeedVal').textContent = String(acc.speed);
+        document.getElementById('hakiObsLvl').textContent = 'Lv. ' + acc.haki.observation;
+        document.getElementById('hakiArmLvl').textContent = 'Lv. ' + acc.haki.armament;
+        document.getElementById('hakiConqLvl').textContent = 'Lv. ' + acc.haki.conquerors;
+
+        var mastery = [];
+        if (acc.haki.observation >= 12) mastery.push('Future Sight');
+        if (acc.haki.armament >= 12) mastery.push('Ryou / Emission');
+        if (acc.haki.conquerors >= 14) mastery.push("Conqueror's Coating");
+        document.getElementById('hakiMasterySummary').textContent = mastery.length
+          ? 'Unlocked: ' + mastery.join(' • ')
+          : 'No Advanced Haki Unlocked Yet';
+
+        document.getElementById('equippedFruitBadge').textContent = acc.equippedFruit
+          ? (acc.equippedFruit.name + ' (' + acc.equippedFruit.rarity + ')')
+          : 'None';
+        document.getElementById('fruitAwakeningStatus').textContent = acc.awakenedFruit
+          ? '✨ Fruit Awakened (+260 Power)'
+          : 'Requires 900+ Power or 18+ Total Haki to Awaken.';
+
+        var stashEl = document.getElementById('fruitStashList');
+        stashEl.innerHTML = '';
+        if (!acc.fruitStash.length) {
+          stashEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;">No fruits discovered yet. Hunt for Devil Fruits or spin "Do What Next".</div>';
+        } else {
+          acc.fruitStash.forEach(function (fruit) {
+            var equipped = acc.equippedFruit && acc.equippedFruit.id === fruit.id;
+            var card = document.createElement('div');
+            card.style.cssText = 'background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;';
+            card.innerHTML =
+              '<div style="min-width:0;">' +
+              '<div style="font-size:12px;font-weight:900;color:#fcd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + fruit.name + '</div>' +
+              '<div style="font-size:11px;color:#94a3b8;">' + fruit.rarity + ' • +' + fruit.bonus + ' PWR</div>' +
+              '</div>' +
+              '<button type="button" data-action="equip-fruit" data-fruit-id="' + fruit.id + '" class="btn touch-target ' + (equipped ? 'btn-emerald' : 'btn-dark') + '">' +
+              (equipped ? 'Equipped' : 'Equip') + '</button>';
+            stashEl.appendChild(card);
+          });
+        }
+      }
+
+      function renderConquestTab() {
+        var diffWrap = document.getElementById('difficultySelector');
+        diffWrap.innerHTML = '';
+        COMBAT_DIFFICULTIES.forEach(function (d) {
+          var active = state.difficultyId === d.id;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.action = 'select-difficulty';
+          btn.dataset.diffId = d.id;
+          btn.className = 'btn touch-target ' + (active ? 'btn-gold' : 'btn-dark');
+          btn.style.padding = '8px 6px';
+          btn.style.fontSize = '11px';
+          btn.textContent = d.label;
+          diffWrap.appendChild(btn);
+        });
+
+        var isRival = state.clashMode === 'rival';
+        var btnTerr = document.getElementById('btnClashTerritory');
+        var btnRiv = document.getElementById('btnClashRival');
+        if (isRival) {
+          btnRiv.className = 'btn btn-gold touch-target';
+          btnRiv.style.padding = '7px 11px';
+          btnTerr.className = 'btn btn-dark touch-target';
+          btnTerr.style.padding = '7px 11px';
+          btnTerr.style.background = 'transparent';
+          btnTerr.style.borderColor = 'transparent';
+        } else {
+          btnTerr.className = 'btn btn-gold touch-target';
+          btnTerr.style.padding = '7px 11px';
+          btnRiv.className = 'btn btn-dark touch-target';
+          btnRiv.style.padding = '7px 11px';
+          btnRiv.style.background = 'transparent';
+          btnRiv.style.borderColor = 'transparent';
+        }
+
+        var diff = COMBAT_DIFFICULTIES.find(function (d) { return d.id === state.difficultyId; }) || COMBAT_DIFFICULTIES[2];
+        var panel = document.getElementById('clashTargetPanel');
+        var isMarine = state.character.faction === 'MARINE';
+
+        if (isRival) {
+          var rival = state.world.rivals.find(function (r) { return r.id === state.selectedRivalId; }) || state.world.rivals[0];
+          state.selectedRivalId = rival.id;
+          var opts = state.world.rivals.map(function (r) {
+            return '<option value="' + r.id + '"' + (r.id === rival.id ? ' selected' : '') + '>' + r.name + ' (' + r.faction + ' • PWR ' + r.power + ')</option>';
+          }).join('');
+          panel.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+            '<span style="font-size:12px;font-weight:900;color:#7dd3fc;">Direct 1v1 Rival Duel</span>' +
+            '<select id="rivalSelectDropdown" data-action="select-rival" class="input-field touch-target" style="width:auto;min-width:210px;padding:7px 10px;">' + opts + '</select>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#cbd5e1;margin-bottom:10px;">' +
+            '<span>Opponent: <strong style="color:#fff;">' + rival.name + '</strong> • Scaled PWR: <strong style="color:#fda4af;">' + Math.round(rival.power * diff.mult).toLocaleString() + '</strong></span>' +
+            '<span>Record: <strong>' + (rival.wins || 0) + 'W - ' + (rival.losses || 0) + 'L</strong></span>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;">' +
+            '<button type="button" data-action="fight-rival" class="btn btn-gold touch-target" style="flex:1;">⚔️ Fight 1v1 Duel</button>' +
+            '<button type="button" data-action="fight-rival" class="btn btn-blue touch-target">↻ Quick Rematch</button>' +
+            '</div>';
+        } else {
+          var isl = state.world.territories.find(function (t) { return t.id === state.selectedTerritoryId; }) || state.world.territories[0];
+          state.selectedTerritoryId = isl.id;
+          var scaledPwr = Math.round(isl.power * diff.mult);
+          panel.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+            '<div>' +
+            '<div style="font-size:14px;font-weight:900;color:#fcd34d;">' + isl.name + ' <span style="font-size:11px;font-weight:700;color:#94a3b8;">(' + isl.sea + ')</span></div>' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Holder: <strong style="color:#fff;">' + isl.ruler + '</strong> • Scaled Defense: <strong style="color:#fda4af;">' + scaledPwr.toLocaleString() + ' PWR</strong></div>' +
+            '</div>' +
+            '<button type="button" data-action="engage-island" class="btn touch-target ' + (isMarine ? 'btn-blue' : 'btn-gold') + '">' +
+            (isMarine ? '⚓ Suppress / Patrol Island' : '🏴‍☠️ Battle for Island') + '</button>' +
+            '</div>';
+        }
+
+        document.getElementById('mapSubtitleNote').textContent = isMarine
+          ? 'Marine rule: Suppress threats & patrol across all 42 islands for Merit without claiming personal islands.'
+          : 'Pirate rule: Win territory battles across all 42 islands to claim control for your account.';
+
+        var grid = document.getElementById('islandMapGrid');
+        grid.innerHTML = '';
+        var list = state.world.territories.filter(function (t) {
+          return state.selectedSea === 'ALL' || t.sea === state.selectedSea;
+        });
+
+        list.forEach(function (item) {
+          var isSel = item.id === state.selectedTerritoryId;
+          var heldByMe = state.isAuthenticated && item.ruler.indexOf('(' + state.character.playerName + ')') !== -1;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.action = 'pick-island';
+          btn.dataset.islandId = item.id;
+          btn.className = 'btn touch-target';
+          btn.style.display = 'block';
+          btn.style.textAlign = 'left';
+          btn.style.padding = '10px';
+          btn.style.background = isSel ? 'rgba(245,158,11,0.18)' : (heldByMe ? 'rgba(16,185,129,0.14)' : '#061222');
+          btn.style.borderColor = isSel ? '#fbbf24' : (heldByMe ? 'rgba(52,211,153,0.55)' : 'rgba(148,163,184,0.2)');
+          btn.style.color = '#f8fafc';
+          btn.innerHTML =
+            '<div style="display:flex;justify-content:space-between;gap:6px;">' +
+            '<span style="font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + item.name + '</span>' +
+            '<span style="font-size:10px;font-weight:800;color:#7dd3fc;flex-shrink:0;">' + item.sea + '</span>' +
+            '</div>' +
+            '<div style="font-size:11px;color:#cbd5e1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Holder: <strong style="color:' + (heldByMe ? '#6ee7b7' : '#fde68a') + ';">' + item.ruler + '</strong></div>' +
+            '<div style="font-size:10px;color:#94a3b8;margin-top:2px;">PWR ' + item.power.toLocaleString() + ' • ' + item.bounty.toLocaleString() + ' ฿</div>';
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderCrewAndMarineTab() {
+        var acc = state.character;
+        var ship = SHIP_STAGES.find(function (s) { return s.level === acc.shipLevel; }) || SHIP_STAGES[0];
+        var nextShip = SHIP_STAGES.find(function (s) { return s.level === acc.shipLevel + 1; });
+        document.getElementById('shipStatusBox').innerHTML =
+          '<div>Ship: <strong style="color:#fbbf24;">' + acc.shipName + '</strong> (' + ship.name + ' • +' + ship.bonusPower + ' PWR)</div>' +
+          '<div>' + (nextShip ? 'Next Upgrade: <strong>' + nextShip.name + '</strong> (+' + nextShip.bonusPower + ' PWR)' : '<span style="color:#6ee7b7;font-weight:800;">Adam Wood Flagship Maxed</span>') + '</div>';
+
+        var crewGrid = document.getElementById('crewRosterGrid');
+        crewGrid.innerHTML = '';
+        var filtered = CREW_CANDIDATES.filter(function (c) {
+          return state.crewRoleFilter === 'ALL' || c.role === state.crewRoleFilter;
+        });
+        filtered.forEach(function (c) {
+          var recruited = acc.crew.some(function (m) { return m.id === c.id; });
+          var row = document.createElement('div');
+          row.style.cssText = 'background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;';
+          row.innerHTML =
+            '<div style="min-width:0;">' +
+            '<div style="font-size:12px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.name + '</div>' +
+            '<div style="font-size:11px;color:#94a3b8;">' + c.role + ' • +' + c.power + ' PWR</div>' +
+            '</div>' +
+            '<button type="button" data-action="toggle-crew" data-crew-id="' + c.id + '" class="btn touch-target ' + (recruited ? 'btn-rose' : 'btn-gold') + '">' +
+            (recruited ? 'Dismiss' : 'Recruit') + '</button>';
+          crewGrid.appendChild(row);
+        });
+
+        var m = computeAccountPower(acc);
+        document.getElementById('marineRankProgressBadge').textContent = m.rankName + ' • ' + acc.merit + ' Merit';
+
+        var dutySlices = [
+          { label: '+40 Merit & +50 PWR', color: '#0284c7', merit: 40, power: 50 },
+          { label: '+6 STR & +6 SPD', color: '#1d4ed8', str: 6, spd: 6 },
+          { label: '+2 Haki Level', color: '#0f766e', haki: 2 },
+          { label: '+85 Merit & +110 PWR', color: '#0369a1', merit: 85, power: 110 }
+        ];
+        var promoSlices = [
+          { label: '+90 Merit Trial', color: '#1e40af', merit: 90, power: 95 },
+          { label: 'Officer Valor (+140 PWR)', color: '#0e7490', merit: 60, power: 140, str: 5 },
+          { label: 'Admiral Ambition (+220 PWR)', color: '#312e81', merit: 120, power: 220, haki: 2 },
+          { label: 'Fleet Command Boost', color: '#047857', merit: 150, power: 260, spd: 8 }
+        ];
+        drawWheel('marineWheelCanvas', state.marineWheelType === 'promotion' ? promoSlices : dutySlices, -1);
+
+        var opsBox = document.getElementById('marineOperationsList');
+        opsBox.innerHTML = '';
+        MARINE_OPERATIONS.forEach(function (op) {
+          var card = document.createElement('div');
+          card.style.cssText = 'background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;';
+          card.innerHTML =
+            '<div>' +
+            '<div style="font-size:12px;font-weight:900;color:#7dd3fc;">' + op.title + '</div>' +
+            '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">' + op.desc + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span style="font-size:11px;font-weight:800;color:#fbbf24;">+' + op.merit + ' Merit • +' + op.powerGain + ' PWR</span>' +
+            '<button type="button" data-action="run-marine-op" data-op-id="' + op.id + '" class="btn btn-blue touch-target">Execute</button>' +
+            '</div>';
+          opsBox.appendChild(card);
+        });
+      }
+
+      function renderWorldTab() {
+        var lb = document.getElementById('leaderboardList');
+        lb.innerHTML = '';
+        var rows = [];
+        state.world.accounts.forEach(function (acc) {
+          if (!acc.playerName) return;
+          if (state.leaderboardFilter !== 'ALL' && acc.faction !== state.leaderboardFilter) return;
+          var m = computeAccountPower(acc);
+          rows.push({
+            label: acc.charName + ' (' + acc.playerName + ')',
+            faction: acc.faction,
+            rank: m.rankName,
+            power: m.totalPower,
+            bounty: m.bounty,
+            islands: acc.faction === 'PIRATE' ? acc.conqueredIslands.length : 0
+          });
+        });
+        rows.sort(function (a, b) { return b.power - a.power; });
+
+        if (!rows.length) {
+          lb.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Create a player account to appear in rankings.</div>';
+        } else {
+          rows.forEach(function (r, idx) {
+            var div = document.createElement('div');
+            div.style.cssText = 'background:#061222;border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;';
+            div.innerHTML =
+              '<div style="min-width:0;">' +
+              '<div style="font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#' + (idx + 1) + ' ' + r.label + '</div>' +
+              '<div style="font-size:11px;color:#94a3b8;">' + r.faction + ' • ' + r.rank + (r.faction === 'PIRATE' ? ' • ' + r.islands + ' Islands' : '') + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;flex-shrink:0;">' +
+              '<div style="font-weight:900;color:#fbbf24;">' + r.power.toLocaleString() + ' PWR</div>' +
+              '<div style="font-size:11px;color:#94a3b8;">' + r.bounty.toLocaleString() + ' ฿</div>' +
+              '</div>';
+            lb.appendChild(div);
+          });
+        }
+
+        var feed = document.getElementById('chronicleFeed');
+        feed.innerHTML = '';
+        var list = state.character.chronicle || [];
+        if (!list.length) {
+          feed.innerHTML = '<div style="color:#94a3b8;">Your rolls, training, Devil Fruits, island battles, and duels will log here.</div>';
+        } else {
+          list.forEach(function (entry) {
+            var item = document.createElement('div');
+            item.style.cssText = 'background:#061222;border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;gap:8px;';
+            item.innerHTML = '<span style="color:#e2e8f0;font-weight:600;">' + entry.text + '</span><span style="font-size:10px;color:#64748b;flex-shrink:0;">' + entry.time + '</span>';
+            feed.appendChild(item);
+          });
+        }
+      }
+
+      function setAuthTab(tab) {
+        var isLogin = tab === 'login';
+        document.getElementById('authTabRegisterBtn').className = isLogin ? 'btn btn-dark touch-target' : 'btn btn-gold touch-target';
+        document.getElementById('authTabLoginBtn').className = isLogin ? 'btn btn-blue touch-target' : 'btn btn-dark touch-target';
+        document.getElementById('authRegisterBox').classList.toggle('hidden', isLogin);
+        document.getElementById('authLoginBox').classList.toggle('hidden', !isLogin);
+      }
+
+      function openAccountModal(defaultTab) {
+        var accCount = state.world.accounts.filter(function (a) { return a.playerName && a.password; }).length;
+        document.getElementById('savedAccountsCountLabel').textContent = String(accCount);
+        var logoutBtn = document.getElementById('btnLogoutAccount');
+        var sessionLabel = document.getElementById('sessionStatusLabel');
+
+        if (state.isAuthenticated && state.character.playerName) {
+          var m = computeAccountPower(state.character);
+          document.getElementById('activeAccountSummary').innerHTML =
+            '<div style="font-weight:900;color:#6ee7b7;">Signed In: ' + state.character.playerName + ' (' + state.character.charName + ')</div>' +
+            '<div style="color:#e2e8f0;margin-top:2px;">' + state.character.faction + ' • ' + m.rankName + ' • ' + m.totalPower.toLocaleString() + ' PWR</div>' +
+            '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">Stays logged in across reloads &amp; modes until you click Log Out.</div>';
+          logoutBtn.classList.remove('hidden');
+          sessionLabel.textContent = 'Signed In (Persistent)';
+          sessionLabel.style.color = '#34d399';
+          setAuthTab(defaultTab || 'login');
+        } else {
+          document.getElementById('activeAccountSummary').innerHTML =
+            '<div style="font-weight:900;color:#fbbf24;">Signed Out — Username &amp; Password Required</div>' +
+            '<div style="color:#94a3b8;margin-top:2px;">Create a new account or log into an existing one.</div>';
+          logoutBtn.classList.add('hidden');
+          sessionLabel.textContent = 'Signed Out';
+          sessionLabel.style.color = '#fbbf24';
+          setAuthTab(defaultTab || 'register');
+        }
+        document.getElementById('accountModal').classList.remove('hidden');
+      }
+
+      function handleRegisterAccount() {
+        var uEl = document.getElementById('regUsernameInput');
+        var pEl = document.getElementById('regPasswordInput');
+        var username = (uEl.value || '').trim();
+        var password = (pEl.value || '').trim();
+
+        if (!username || !password) {
+          showToast('Enter both a username and a password!', 'warn');
+          return;
+        }
+        if (password.length < 4) {
+          showToast('Password must be at least 4 characters.', 'warn');
+          return;
+        }
+        var exists = state.world.accounts.some(function (a) {
+          return a.playerName.toLowerCase() === username.toLowerCase();
+        });
+        if (exists) {
+          showToast('That username already exists—use Log In.', 'warn');
+          return;
+        }
+
+        var acc = createBlankAccount(username, password, state.character.faction || 'PIRATE');
+        addChronicle(acc, 'Created account "' + username + '" (' + acc.faction + ').');
+        state.world.accounts.unshift(acc);
+        state.world.activeAccountId = acc.id;
+        state.character = JSON.parse(JSON.stringify(acc));
+        state.isAuthenticated = true;
+
+        uEl.value = '';
+        pEl.value = '';
+        document.getElementById('charNameInput').value = state.character.charName;
+        document.getElementById('shipNameInput').value = state.character.shipName;
+        document.getElementById('accountModal').classList.add('hidden');
+        syncActiveAccount();
+        renderAll();
+        showToast('Account created & signed in as ' + username + '!', 'success');
+      }
+
+      function handleLoginAccount() {
+        var uEl = document.getElementById('loginUsernameInput');
+        var pEl = document.getElementById('loginPasswordInput');
+        var username = (uEl.value || '').trim();
+        var password = (pEl.value || '').trim();
+
+        if (!username || !password) {
+          showToast('Enter username and password.', 'warn');
+          return;
+        }
+        var found = state.world.accounts.find(function (a) {
+          return a.playerName.toLowerCase() === username.toLowerCase() && a.password === password;
+        });
+        if (!found) {
+          showToast('Invalid username or password.', 'warn');
+          return;
+        }
+
+        state.character = normalizeAccount(JSON.parse(JSON.stringify(found)));
+        state.world.activeAccountId = found.id;
+        state.isAuthenticated = true;
+        uEl.value = '';
+        pEl.value = '';
+        document.getElementById('charNameInput').value = state.character.charName;
+        document.getElementById('shipNameInput').value = state.character.shipName;
+        document.getElementById('accountModal').classList.add('hidden');
+        syncActiveAccount();
+        renderAll();
+        showToast('Signed in as ' + found.playerName + '!', 'success');
+      }
+
+      function handleLogoutAccount() {
+        if (state.isSpinning) return;
+        syncActiveAccount();
+        state.isAuthenticated = false;
+        state.world.activeAccountId = null;
+        state.character = createBlankAccount('', '', 'PIRATE');
+        document.getElementById('charNameInput').value = '';
+        document.getElementById('shipNameInput').value = 'Thousand Vane';
+        document.getElementById('accountModal').classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('Logged out.', 'info');
+      }
+
+      function spinDestinyStep() {
+        if (!requireSignIn() || state.isSpinning) return;
+        var acc = state.character;
+        var step = WHEEL_STEPS[state.currentStepIndex] || WHEEL_STEPS[0];
+        if (acc.lockedSteps[step.key]) {
+          showToast('This roll is locked (1-spin-and-done).', 'warn');
+          return;
+        }
+        var chosen = pickWeighted(step.options);
+        var idx = step.options.indexOf(chosen);
+
+        spinAnimation('destinyWheelCanvas', step.options, idx, function (win) {
+          acc.lockedSteps[step.key] = true;
+          acc.basePower += Number(win.powerDelta || 0);
+          acc.strength += Number(win.strDelta || 0);
+          acc.speed += Number(win.spdDelta || 0);
+          if (win.hakiDelta) acc.haki.armament += Number(win.hakiDelta);
+          if (win.obs) acc.haki.observation += Number(win.obs);
+          if (win.arm) acc.haki.armament += Number(win.arm);
+          if (win.conq) acc.haki.conquerors += Number(win.conq);
+
+          if (win.fruitName) {
+            var fruit = {
+              id: 'fruit-' + Date.now(),
+              name: win.fruitName,
+              rarity: win.fruitRarity || 'Paramecia',
+              bonus: Number(win.fruitBonus || 200)
+            };
+            acc.fruitStash.push(fruit);
+            if (!acc.equippedFruit) acc.equippedFruit = fruit;
+          }
+
+          var label = (step.title.split(':')[1] || step.title).trim() + ': ' + win.label;
+          acc.stepResults[step.key] = label;
+          addChronicle(acc, 'Locked Destiny Roll → ' + label);
+          syncActiveAccount();
+          renderAll();
+          showToast('Locked: ' + win.label, 'legendary');
+        });
+      }
+
+      function spinNextWheel() {
+        if (!requireSignIn() || state.isSpinning) return;
+        var acc = state.character;
+        var slices = getNextWheelSlices();
+        var idx = Math.floor(Math.random() * slices.length);
+
+        spinAnimation('nextWheelCanvas', slices, idx, function (win) {
+          var detail = '';
+          if (win.key === 'haki') {
+            acc.haki.observation += 1;
+            acc.haki.armament += 1;
+            detail = '+1 Observation & +1 Armament Haki!';
+          } else if (win.key === 'fruit') {
+            var pool = DEVIL_FRUIT_POOL.filter(function (f) {
+              return !acc.fruitStash.some(function (s) { return s.id === f.id; });
+            });
+            var src = pool.length ? pool : DEVIL_FRUIT_POOL;
+            var picked = src[Math.floor(Math.random() * src.length)];
+            var item = Object.assign({}, picked, { id: picked.id + '-' + Date.now() });
+            acc.fruitStash.push(item);
+            if (!acc.equippedFruit) acc.equippedFruit = item;
+            detail = 'Discovered ' + item.name + ' (' + item.rarity + ')!';
+          } else if (win.key === 'strength') {
+            acc.strength += 6;
+            acc.basePower += 45;
+            detail = '+6 Strength & +45 Power!';
+          } else if (win.key === 'speed') {
+            acc.speed += 6;
+            acc.basePower += 45;
+            detail = '+6 Speed & +45 Power!';
+          } else if (win.key === 'marine-op' || win.key === 'marine-spin') {
+            acc.merit += 45;
+            acc.basePower += 70;
+            detail = '+45 Marine Merit & +70 Power!';
+          } else {
+            acc.basePower += 55;
+            detail = '+55 Combat Momentum!';
+          }
+
+          acc.lastNextAction = { label: win.label, tab: win.tab };
+          document.getElementById('nextWheelOutcomeBox').innerHTML =
+            '<div style="font-weight:900;color:#7dd3fc;">Next Action: ' + win.label + '</div>' +
+            '<div style="color:#f8fafc;margin-top:3px;">' + detail + '</div>';
+          addChronicle(acc, '"Do What Next" → ' + win.label + ' (' + detail + ')');
+          syncActiveAccount();
+          renderAll();
+          showToast('Next: ' + win.label, 'success');
+        });
+      }
+
+      function trainStrength(times) {
+        if (!requireSignIn() || state.isSpinning) return;
+        var n = Math.max(1, Number(times || 1));
+        state.character.strength += 3 * n;
+        state.character.basePower += 20 * n;
+        addChronicle(state.character, 'Trained Strength ' + n + 'x (+' + (3 * n) + ' STR).');
+        syncActiveAccount();
+        renderAll();
+        showToast('+' + (3 * n) + ' Strength!', 'success');
+      }
+
+      function trainSpeed(times) {
+        if (!requireSignIn() || state.isSpinning) return;
+        var n = Math.max(1, Number(times || 1));
+        state.character.speed += 3 * n;
+        state.character.basePower += 20 * n;
+        addChronicle(state.character, 'Trained Speed ' + n + 'x (+' + (3 * n) + ' SPD).');
+        syncActiveAccount();
+        renderAll();
+        showToast('+' + (3 * n) + ' Speed!', 'success');
+      }
+
+      function trainHaki(pillar) {
+        if (!requireSignIn() || state.isSpinning) return;
+        if (['observation', 'armament', 'conquerors'].indexOf(pillar) === -1) return;
+        state.character.haki[pillar] += 1;
+        state.character.basePower += 30;
+        addChronicle(state.character, 'Trained ' + pillar.toUpperCase() + ' Haki to Lv. ' + state.character.haki[pillar] + '.');
+        syncActiveAccount();
+        renderAll();
+        showToast(pillar.charAt(0).toUpperCase() + pillar.slice(1) + ' Haki Lv. ' + state.character.haki[pillar] + '!', 'success');
+      }
+
+      function huntDevilFruit() {
+        if (!requireSignIn() || state.isSpinning) return;
+        var acc = state.character;
+        var available = DEVIL_FRUIT_POOL.filter(function (f) {
+          return !acc.fruitStash.some(function (s) { return s.id === f.id; });
+        });
+        var pool = available.length ? available : DEVIL_FRUIT_POOL;
+        var picked = pool[Math.floor(Math.random() * pool.length)];
+        var item = Object.assign({}, picked, { id: picked.id + '-' + Date.now() });
+        acc.fruitStash.push(item);
+        if (!acc.equippedFruit) acc.equippedFruit = item;
+        addChronicle(acc, 'Hunted & found ' + item.name + ' (' + item.rarity + ').');
+        syncActiveAccount();
+        renderAll();
+        showToast('Found ' + item.name + '!', 'legendary');
+      }
+
+      function awakenFruit() {
+        if (!requireSignIn()) return;
+        var acc = state.character;
+        if (!acc.equippedFruit) {
+          showToast('Equip a Devil Fruit first!', 'warn');
+          return;
+        }
+        if (acc.awakenedFruit) {
+          showToast('Already Awakened!', 'info');
+          return;
+        }
+        var m = computeAccountPower(acc);
+        if (m.totalPower < 900 && m.hakiTotal < 18) {
+          showToast('Reach 900+ Power or 18+ Total Haki to Awaken.', 'warn');
+          return;
+        }
+        acc.awakenedFruit = true;
+        addChronicle(acc, 'Awakened ' + acc.equippedFruit.name + '!');
+        syncActiveAccount();
+        renderAll();
+        showToast('✨ Awakened ' + acc.equippedFruit.name + '!', 'legendary');
+      }
+
+      function engageIsland() {
+        if (!requireSignIn() || state.isSpinning) return;
+        var acc = state.character;
+        var isl = state.world.territories.find(function (t) { return t.id === state.selectedTerritoryId; }) || state.world.territories[0];
+        var diff = COMBAT_DIFFICULTIES.find(function (d) { return d.id === state.difficultyId; }) || COMBAT_DIFFICULTIES[2];
+        var m = computeAccountPower(acc);
+        var enemyPwr = Math.max(50, Math.round(isl.power * diff.mult));
+        var chance = Math.min(0.95, Math.max(0.12, m.totalPower / (m.totalPower + enemyPwr * 0.92)));
+        var won = Math.random() < chance;
+
+        if (acc.faction === 'MARINE') {
+          if (won) {
+            var meritGain = Math.round(35 * diff.rewardMult);
+            acc.merit += meritGain;
+            acc.basePower += Math.round(55 * diff.rewardMult);
+            document.getElementById('battleResultBanner').textContent =
+              '⚓ Marine Suppression Success at ' + isl.name + ' (' + diff.label + ')! Earned +' + meritGain + ' Merit (Marines do not claim personal islands).';
+            addChronicle(acc, 'Suppressed threats at ' + isl.name + ' (+' + meritGain + ' Merit).');
+            showToast('+' + meritGain + ' Marine Merit!', 'success');
+          } else {
+            acc.merit += 10;
+            document.getElementById('battleResultBanner').textContent =
+              '⚓ Tough Patrol at ' + isl.name + ' (' + diff.label + '). Gained +10 Merit—keep training!';
+            addChronicle(acc, 'Faced resistance at ' + isl.name + ' (+10 Merit).');
+            showToast('+10 Merit from patrol.', 'info');
+          }
+        } else {
+          if (won) {
+            if (acc.conqueredIslands.indexOf(isl.name) === -1) {
+              acc.conqueredIslands.push(isl.name);
+            }
+            acc.basePower += Math.round(70 * diff.rewardMult);
+            acc.strength += 3;
+            acc.speed += 3;
+            syncTerritoryOwnership();
+            document.getElementById('battleResultBanner').textContent =
+              '🏴‍☠️ Captured ' + isl.name + ' (' + diff.label + ')! You now hold ' + isl.name + ' and gained +' + Math.round(70 * diff.rewardMult) + ' Power.';
+            addChronicle(acc, 'Conquered ' + isl.name + ' [' + diff.label + '].');
+            showToast('Conquered ' + isl.name + '!', 'legendary');
+          } else {
+            document.getElementById('battleResultBanner').textContent =
+              '⚔️ Repelled at ' + isl.name + ' (' + diff.label + ')! Your PWR (' + m.totalPower + ') vs ' + enemyPwr + '—train Haki, stats, crew, or fruit and retry.';
+            addChronicle(acc, 'Failed capture at ' + isl.name + ' [' + diff.label + '].');
+            showToast('Repelled at ' + isl.name + '.', 'warn');
+          }
+        }
+
+        syncActiveAccount();
+        renderAll();
+      }
+
+      function fightRival() {
+        if (!requireSignIn() || state.isSpinning) return;
+        var acc = state.character;
+        var rival = state.world.rivals.find(function (r) { return r.id === state.selectedRivalId; }) || state.world.rivals[0];
+        var diff = COMBAT_DIFFICULTIES.find(function (d) { return d.id === state.difficultyId; }) || COMBAT_DIFFICULTIES[2];
+        var m = computeAccountPower(acc);
+        var rivalPwr = Math.max(50, Math.round(rival.power * diff.mult));
+        var chance = Math.min(0.95, Math.max(0.12, m.totalPower / (m.totalPower + rivalPwr * 0.95)));
+        var won = Math.random() < chance;
+
+        if (won) {
+          acc.duelWins += 1;
+          rival.wins = (rival.wins || 0) + 1;
+          acc.basePower += Math.round(75 * diff.rewardMult);
+          if (acc.faction === 'MARINE') acc.merit += Math.round(40 * diff.rewardMult);
+          document.getElementById('battleResultBanner').textContent =
+            '⚔️ 1v1 Duel Victory vs ' + rival.name + ' (' + diff.label + ')! Record: ' + acc.duelWins + 'W - ' + acc.duelLosses + 'L.';
+          addChronicle(acc, 'Won 1v1 duel vs ' + rival.name + ' [' + diff.label + '].');
+          showToast('Defeated ' + rival.name + '!', 'success');
+        } else {
+          acc.duelLosses += 1;
+          rival.losses = (rival.losses || 0) + 1;
+          document.getElementById('battleResultBanner').textContent =
+            '💥 1v1 Duel Defeat vs ' + rival.name + ' (' + diff.label + ')! Record: ' + acc.duelWins + 'W - ' + acc.duelLosses + 'L.';
+          addChronicle(acc, 'Lost 1v1 duel vs ' + rival.name + ' [' + diff.label + '].');
+          showToast('Lost duel vs ' + rival.name + '.', 'warn');
+        }
+
+        syncActiveAccount();
+        renderAll();
+      }
+
+      function runMarineOp(opId) {
+        if (!requireSignIn() || state.isSpinning) return;
+        if (state.character.faction !== 'MARINE') {
+          showToast('Switch to Marine Path for Marine operations.', 'warn');
+          return;
+        }
+        var op = MARINE_OPERATIONS.find(function (o) { return o.id === opId; });
+        if (!op) return;
+        var acc = state.character;
+        acc.merit += op.merit;
+        acc.basePower += op.powerGain;
+        acc.strength += op.strGain || 0;
+        acc.speed += op.spdGain || 0;
+        if (op.hakiGain) acc.haki.armament += op.hakiGain;
+        document.getElementById('marineSpinOutcomeBox').innerHTML =
+          '<div style="font-weight:900;color:#7dd3fc;">Completed: ' + op.title + '</div>' +
+          '<div style="color:#f8fafc;margin-top:2px;">+' + op.merit + ' Merit &amp; +' + op.powerGain + ' PWR!</div>';
+        addChronicle(acc, 'Completed Marine op "' + op.title + '" (+' + op.merit + ' Merit).');
+        syncActiveAccount();
+        renderAll();
+        showToast('Completed ' + op.title + '!', 'success');
+      }
+
+      function spinMarineWheel() {
+        if (!requireSignIn() || state.isSpinning) return;
+        if (state.character.faction !== 'MARINE') {
+          showToast('Switch to Marine Path for Marine-only spins.', 'warn');
+          return;
+        }
+        var dutySlices = [
+          { label: '+40 Merit & +50 PWR', color: '#0284c7', merit: 40, power: 50 },
+          { label: '+6 STR & +6 SPD', color: '#1d4ed8', str: 6, spd: 6 },
+          { label: '+2 Haki Level', color: '#0f766e', haki: 2 },
+          { label: '+85 Merit & +110 PWR', color: '#0369a1', merit: 85, power: 110 }
+        ];
+        var promoSlices = [
+          { label: '+90 Merit Trial', color: '#1e40af', merit: 90, power: 95 },
+          { label: 'Officer Valor (+140 PWR)', color: '#0e7490', merit: 60, power: 140, str: 5 },
+          { label: 'Admiral Ambition (+220 PWR)', color: '#312e81', merit: 120, power: 220, haki: 2 },
+          { label: 'Fleet Command Boost', color: '#047857', merit: 150, power: 260, spd: 8 }
+        ];
+        var pool = state.marineWheelType === 'promotion' ? promoSlices : dutySlices;
+        var idx = Math.floor(Math.random() * pool.length);
+
+        spinAnimation('marineWheelCanvas', pool, idx, function (win) {
+          var acc = state.character;
+          acc.merit += Number(win.merit || 0);
+          acc.basePower += Number(win.power || 0);
+          acc.strength += Number(win.str || 0);
+          acc.speed += Number(win.spd || 0);
+          if (win.haki) acc.haki.armament += Number(win.haki);
+          document.getElementById('marineSpinOutcomeBox').innerHTML =
+            '<div style="font-weight:900;color:#7dd3fc;">Marine Spin: ' + win.label + '</div>' +
+            '<div style="color:#f8fafc;margin-top:2px;">Total Merit: ' + acc.merit + '</div>';
+          addChronicle(acc, 'Marine Spin: ' + win.label + '.');
+          syncActiveAccount();
+          renderAll();
+          showToast(win.label, 'success');
+        });
+      }
+
+      function switchTab(tab) {
+        if (!tab) return;
+        state.activeTab = tab;
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < panels.length; i++) panels[i].classList.add('hidden');
+        var target = document.getElementById('tab-' + tab);
+        if (target) target.classList.remove('hidden');
+
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var j = 0; j < btns.length; j++) {
+          var b = btns[j];
+          b.className = b.dataset.tab === tab ? 'tab-btn btn btn-gold touch-target' : 'tab-btn btn btn-dark touch-target';
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('charNameInput').addEventListener('input', function (e) {
+          if (!state.isAuthenticated) return;
+          state.character.charName = e.target.value || state.character.playerName;
+          syncActiveAccount();
+          renderAll();
+        });
+
+        document.getElementById('shipNameInput').addEventListener('input', function (e) {
+          if (!state.isAuthenticated) return;
+          state.character.shipName = e.target.value || 'Thousand Vane';
+          syncActiveAccount();
+          renderAll();
+        });
+
+        document.addEventListener('change', function (e) {
+          if (e.target && e.target.id === 'rivalSelectDropdown') {
+            state.selectedRivalId = e.target.value;
+            renderConquestTab();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+          if (!btn) return;
+          var action = btn.dataset.action;
+
+          if (action === 'switch-mode') {
+            var m = btn.dataset.mode;
+            if (m === 'classic' || m === 'online') {
+              state.gameMode = m;
+              syncActiveAccount();
+              renderAll();
+              showToast(m === 'online' ? 'Online World Mode (No Reset).' : 'Classic Mode active.', 'info');
+            }
+          } else if (action === 'open-reset-modal') {
+            if (state.gameMode === 'online') {
+              showToast('Reset is disabled in Online World mode.', 'warn');
+              return;
+            }
+            if (!requireSignIn()) return;
+            document.getElementById('resetModal').classList.remove('hidden');
+          } else if (action === 'close-reset-modal') {
+            document.getElementById('resetModal').classList.add('hidden');
+          } else if (action === 'confirm-classic-reset') {
+            if (!requireSignIn() || state.gameMode === 'online') return;
+            var prev = state.character;
+            var fresh = createBlankAccount(prev.playerName, prev.password, prev.faction);
+            fresh.id = prev.id;
+            addChronicle(fresh, 'Reset Classic run.');
+            state.character = fresh;
+            document.getElementById('charNameInput').value = fresh.charName;
+            document.getElementById('shipNameInput').value = fresh.shipName;
+            document.getElementById('resetModal').classList.add('hidden');
+            syncActiveAccount();
+            renderAll();
+            showToast('Classic run reset!', 'info');
+          } else if (action === 'open-account') {
+            openAccountModal(btn.dataset.authTab || (state.isAuthenticated ? 'login' : 'register'));
+          } else if (action === 'close-account') {
+            document.getElementById('accountModal').classList.add('hidden');
+          } else if (action === 'switch-auth-tab') {
+            setAuthTab(btn.dataset.authTab);
+          } else if (action === 'register-account') {
+            handleRegisterAccount();
+          } else if (action === 'login-account') {
+            handleLoginAccount();
+          } else if (action === 'logout-account') {
+            handleLogoutAccount();
+          } else if (action === 'choose-faction') {
+            if (!requireSignIn()) return;
+            var fac = btn.dataset.faction === 'MARINE' ? 'MARINE' : 'PIRATE';
+            state.character.faction = fac;
+            if (fac === 'MARINE') state.character.conqueredIslands = [];
+            addChronicle(state.character, 'Chose ' + fac + ' faction path.');
+            syncActiveAccount();
+            renderAll();
+            showToast('Faction: ' + fac, 'info');
+          } else if (action === 'switch-tab') {
+            switchTab(btn.dataset.tab);
+          } else if (action === 'select-destiny-step') {
+            state.currentStepIndex = Number(btn.dataset.stepIndex || 0);
+            renderDestinyTab();
+          } else if (action === 'spin-destiny-step') {
+            spinDestinyStep();
+          } else if (action === 'spin-next-wheel') {
+            spinNextWheel();
+          } else if (action === 'jump-next-action') {
+            var nextAct = state.character.lastNextAction;
+            if (nextAct && nextAct.tab) switchTab(nextAct.tab);
+          } else if (action === 'train-strength') {
+            trainStrength(Number(btn.dataset.times || 1));
+          } else if (action === 'train-speed') {
+            trainSpeed(Number(btn.dataset.times || 1));
+          } else if (action === 'train-haki') {
+            trainHaki(btn.dataset.pillar);
+          } else if (action === 'hunt-devil-fruit') {
+            huntDevilFruit();
+          } else if (action === 'awaken-fruit') {
+            awakenFruit();
+          } else if (action === 'equip-fruit') {
+            if (!requireSignIn()) return;
+            var fId = btn.dataset.fruitId;
+            var foundFruit = state.character.fruitStash.find(function (f) { return f.id === fId; });
+            if (foundFruit) {
+              state.character.equippedFruit = foundFruit;
+              addChronicle(state.character, 'Equipped ' + foundFruit.name + '.');
+              syncActiveAccount();
+              renderAll();
+              showToast('Equipped ' + foundFruit.name + '!', 'success');
+            }
+          } else if (action === 'set-clash-mode') {
+            state.clashMode = btn.dataset.clash === 'rival' ? 'rival' : 'territory';
+            renderConquestTab();
+          } else if (action === 'select-difficulty') {
+            state.difficultyId = btn.dataset.diffId || 'mid-diff';
+            renderConquestTab();
+          } else if (action === 'pick-island') {
+            state.selectedTerritoryId = btn.dataset.islandId;
+            state.clashMode = 'territory';
+            renderConquestTab();
+          } else if (action === 'engage-island') {
+            engageIsland();
+          } else if (action === 'fight-rival') {
+            fightRival();
+          } else if (action === 'filter-sea') {
+            state.selectedSea = btn.dataset.sea || 'ALL';
+            var seaBtns = document.querySelectorAll('.sea-filter-btn');
+            for (var s = 0; s < seaBtns.length; s++) {
+              seaBtns[s].className = seaBtns[s].dataset.sea === state.selectedSea
+                ? 'sea-filter-btn btn btn-gold touch-target'
+                : 'sea-filter-btn btn btn-dark touch-target';
+              seaBtns[s].style.padding = '7px 10px';
+            }
+            renderConquestTab();
+          } else if (action === 'upgrade-ship') {
+            if (!requireSignIn()) return;
+            var acc = state.character;
+            var next = SHIP_STAGES.find(function (st) { return st.level === acc.shipLevel + 1; });
+            if (!next) {
+              showToast('Ship already at Adam Wood Flagship tier!', 'info');
+              return;
+            }
+            acc.shipLevel = next.level;
+            addChronicle(acc, 'Upgraded ship to ' + next.name + '.');
+            syncActiveAccount();
+            renderAll();
+            showToast('Upgraded to ' + next.name + '!', 'legendary');
+          } else if (action === 'filter-crew-role') {
+            state.crewRoleFilter = btn.dataset.role || 'ALL';
+            var rBtns = document.querySelectorAll('.crew-role-btn');
+            for (var r = 0; r < rBtns.length; r++) {
+              rBtns[r].className = rBtns[r].dataset.role === state.crewRoleFilter
+                ? 'crew-role-btn btn btn-gold touch-target'
+                : 'crew-role-btn btn btn-dark touch-target';
+              rBtns[r].style.padding = '7px 10px';
+            }
+            renderCrewAndMarineTab();
+          } else if (action === 'toggle-crew') {
+            if (!requireSignIn()) return;
+            var cAcc = state.character;
+            var cId = btn.dataset.crewId;
+            var exIdx = cAcc.crew.findIndex(function (m) { return m.id === cId; });
+            if (exIdx >= 0) {
+              var rem = cAcc.crew[exIdx];
+              cAcc.crew.splice(exIdx, 1);
+              addChronicle(cAcc, 'Dismissed ' + rem.name + '.');
+              showToast('Dismissed ' + rem.name + '.', 'info');
+            } else {
+              if (cAcc.crew.length >= 6) {
+                showToast('Crew cap is 6 members.', 'warn');
+                return;
+              }
+              var cand = CREW_CANDIDATES.find(function (item) { return item.id === cId; });
+              if (cand) {
+                cAcc.crew.push(Object.assign({}, cand));
+                addChronicle(cAcc, 'Recruited ' + cand.name + ' (' + cand.role + ').');
+                showToast('Recruited ' + cand.name + '!', 'success');
+              }
+            }
+            syncActiveAccount();
+            renderAll();
+          } else if (action === 'set-marine-wheel') {
+            state.marineWheelType = btn.dataset.mwheel === 'promotion' ? 'promotion' : 'duty';
+            var mBtns = document.querySelectorAll('.marine-wheel-tab');
+            for (var mw = 0; mw < mBtns.length; mw++) {
+              mBtns[mw].className = mBtns[mw].dataset.mwheel === state.marineWheelType
+                ? 'marine-wheel-tab btn btn-blue touch-target'
+                : 'marine-wheel-tab btn btn-dark touch-target';
+              mBtns[mw].style.flex = '1';
+            }
+            renderCrewAndMarineTab();
+          } else if (action === 'spin-marine-wheel') {
+            spinMarineWheel();
+          } else if (action === 'run-marine-op') {
+            runMarineOp(btn.dataset.opId);
+          } else if (action === 'filter-leaderboard') {
+            state.leaderboardFilter = btn.dataset.lfilter || 'ALL';
+            var lBtns = document.querySelectorAll('.lb-filter-btn');
+            for (var lb = 0; lb < lBtns.length; lb++) {
+              lBtns[lb].className = lBtns[lb].dataset.lfilter === state.leaderboardFilter
+                ? 'lb-filter-btn btn btn-gold touch-target'
+                : 'lb-filter-btn btn btn-dark touch-target';
+              lBtns[lb].style.padding = '7px 10px';
+            }
+            renderWorldTab();
+          } else if (action === 'open-rival-code') {
+            document.getElementById('rivalCodeModal').classList.remove('hidden');
+          } else if (action === 'close-rival-code') {
+            document.getElementById('rivalCodeModal').classList.add('hidden');
+          } else if (action === 'export-rival-code') {
+            if (!requireSignIn()) return;
+            var m = computeAccountPower(state.character);
+            var obj = {
+              name: state.character.charName + ' (' + state.character.playerName + ')',
+              faction: state.character.faction,
+              power: m.totalPower,
+              bounty: m.bounty
+            };
+            document.getElementById('rivalCodeTextarea').value = btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+            showToast('Rival Code generated!', 'success');
+          } else if (action === 'copy-rival-code') {
+            var ta = document.getElementById('rivalCodeTextarea');
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            showToast('Copied Rival Code!', 'info');
+          } else if (action === 'import-rival-code') {
+            if (!requireSignIn()) return;
+            var raw = (document.getElementById('rivalCodeTextarea').value || '').trim();
+            if (!raw) {
+              showToast('Paste a Rival Code first.', 'warn');
+              return;
+            }
+            try {
+              var decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+              if (!decoded || !decoded.name) throw new Error('bad');
+              var newRival = {
+                id: 'rival-' + Date.now(),
+                name: String(decoded.name),
+                faction: decoded.faction === 'MARINE' ? 'MARINE' : 'PIRATE',
+                power: Math.max(100, Number(decoded.power || 500)),
+                bounty: Math.max(10000000, Number(decoded.bounty || 100000000)),
+                wins: 0,
+                losses: 0
+              };
+              state.world.rivals.unshift(newRival);
+              state.selectedRivalId = newRival.id;
+              state.clashMode = 'rival';
+              document.getElementById('rivalCodeModal').classList.add('hidden');
+              syncActiveAccount();
+              renderAll();
+              showToast('Added rival ' + newRival.name + '!', 'success');
+            } catch (err) {
+              showToast('Invalid Rival Code format.', 'warn');
+            }
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        syncTerritoryOwnership();
+        if (state.isAuthenticated) {
+          document.getElementById('charNameInput').value = state.character.charName;
+          document.getElementById('shipNameInput').value = state.character.shipName;
+        }
+        bindEvents();
+        renderAll();
+        if (!state.isAuthenticated) {
+          openAccountModal('register');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
